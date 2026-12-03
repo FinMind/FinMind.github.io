@@ -27,7 +27,7 @@
     
     
       
-        <title>TaiwanStockBlockTrade Data Quality Report (2026-11) - FinMind</title>
+        <title>TaiwanStockBlockTrade Data Quality Report (2026-12) - FinMind</title>
       
     
     
@@ -84,7 +84,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#taiwanstockblocktrade-data-quality-report-2026-11" class="md-skip">
+        <a href="#taiwanstockblocktrade-data-quality-report-2026-12" class="md-skip">
           Skip to content
         </a>
       
@@ -119,7 +119,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              TaiwanStockBlockTrade Data Quality Report (2026-11)
+              TaiwanStockBlockTrade Data Quality Report (2026-12)
             
           </span>
         </div>
@@ -2495,7 +2495,7 @@
   
 
 
-<h1 id="taiwanstockblocktrade-data-quality-report-2026-11">TaiwanStockBlockTrade Data Quality Report (2026-11)<a class="headerlink" href="#taiwanstockblocktrade-data-quality-report-2026-11" title="Permanent link">&para;</a></h1>
+<h1 id="taiwanstockblocktrade-data-quality-report-2026-12">TaiwanStockBlockTrade Data Quality Report (2026-12)<a class="headerlink" href="#taiwanstockblocktrade-data-quality-report-2026-12" title="Permanent link">&para;</a></h1>
 <p><a href="../">← Back to overview</a>　|　<a href="../Methodology/">Methodology</a></p>
 <table>
 <thead>
@@ -2511,7 +2511,7 @@
 </tr>
 <tr>
 <td>Check date</td>
-<td>2026-11-14</td>
+<td>2026-12-03</td>
 </tr>
 <tr>
 <td>Data type</td>
@@ -2519,11 +2519,11 @@
 </tr>
 <tr>
 <td>Data period</td>
-<td>2006-02-22 to 2026-11-13</td>
+<td>2007-11-07 to 2026-12-02</td>
 </tr>
 <tr>
 <td>Scope of this run</td>
-<td>146 queries, 2,713 rows checked</td>
+<td>135 queries, 2,640 rows checked</td>
 </tr>
 </tbody>
 </table>
@@ -2540,22 +2540,22 @@
 <tr>
 <td>Update timeliness</td>
 <td><span class="dq-pill dq-pill--pass">Passed</span></td>
-<td>Latest date 2026-11-13, in sync with the most recent trading day</td>
+<td>Latest date 2026-12-02, in sync with the most recent trading day</td>
 </tr>
 <tr>
 <td>Trading-day coverage</td>
-<td><span class="dq-pill dq-pill--note">Coverage note</span></td>
-<td>72 trading days sampled, 70 with data (97.2%); see coverage notes below</td>
+<td><span class="dq-pill dq-pill--pass">Passed</span></td>
+<td>70 trading days sampled, 70 with data (100.0%)</td>
 </tr>
 <tr>
 <td>Make-up trading-day coverage</td>
 <td><span class="dq-pill dq-pill--note">Coverage note</span></td>
-<td>All 23 Saturday make-up trading days checked, 18 with data (78.3%); see coverage notes below</td>
+<td>All 18 Saturday make-up trading days checked, 15 with data (83.3%); see coverage notes below</td>
 </tr>
 <tr>
 <td>Match rate vs. official sources</td>
 <td><span class="dq-pill dq-pill--pass">Passed</span></td>
-<td>Sampled 2026-10-01; 2026-10-15; 2026-10-30; 2021-10-15; 2016-10-17 — compared row by row with official public data: 117 of 117 match (100.00%)</td>
+<td>Sampled 2026-11-02; 2026-11-16; 2026-11-30; 2021-11-15; 2016-11-15 — compared row by row with official public data: 201 of 201 match (100.00%)</td>
 </tr>
 <tr>
 <td>Cross-dataset consistency</td>
@@ -2587,7 +2587,7 @@
 <tr>
 <td>Value and key consistency</td>
 <td><span class="dq-pill dq-pill--pass">Passed</span></td>
-<td>2,713 rows checked, all rules passed</td>
+<td>2,640 rows checked, all rules passed</td>
 </tr>
 <tr>
 <td>Day-level content uniqueness</td>
@@ -2599,13 +2599,12 @@
 <h2 id="coverage-notes">Coverage notes<a class="headerlink" href="#coverage-notes" title="Permanent link">&para;</a></h2>
 <ul>
 <li>There were no block trades in either the listed or the OTC market on 2007-04-14, 2007-09-29, 2009-01-10, 2009-01-17 and 2009-06-06 (Saturday make-up trading days), so there is no data for these dates.</li>
-<li>Before 2007 only listed-market block trades are covered, and block trades did not occur on every trading day (e.g. there were no listed-market block trades on 2006-10-16), so there is no data for those dates.</li>
 </ul>
 <h2 id="data-maintenance-log">Data maintenance log<a class="headerlink" href="#data-maintenance-log" title="Permanent link">&para;</a></h2>
 <p>No recent maintenance notices for this dataset; see <a href="https://finmind.github.io/en/WhatIsNew/">What's New</a> for all notices.</p>
 <h2 id="reproduce-this-check">Reproduce this check<a class="headerlink" href="#reproduce-this-check" title="Permanent link">&para;</a></h2>
 <p>Send these parameters to <code>https://api.finmindtrade.com/api/v4/data</code> to verify on your own (your own token is required):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>dataset=TaiwanStockBlockTrade&amp;start_date=2026-11-13&amp;end_date=2026-11-13
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>dataset=TaiwanStockBlockTrade&amp;start_date=2026-12-02&amp;end_date=2026-12-02
 </code></pre></div>
 <hr />
 <p>All figures were obtained through the public FinMind API and official public data. Checks are sample-based and the conclusions apply to the sampled scope of this edition. See <a href="../Methodology/">Methodology</a> for how each check works.</p>

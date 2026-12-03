@@ -512,6 +512,13 @@
         <xhtml:link rel="alternate" hreflang="en" href="https://finmind.github.io/en/DataQuality/TaiwanStockDelisting/"/>
     </url>
     <url>
+        <loc>https://finmind.github.io/DataQuality/TaiwanStockDirectorShareholding/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://finmind.github.io/DataQuality/TaiwanStockDirectorShareholding/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://finmind.github.io/en/DataQuality/TaiwanStockDirectorShareholding/"/>
+    </url>
+    <url>
         <loc>https://finmind.github.io/DataQuality/TaiwanStockDispositionSecuritiesPeriod/</loc>
         <lastmod>2026-12-03</lastmod>
         <changefreq>daily</changefreq>
@@ -1574,6 +1581,13 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://finmind.github.io/en/DataQuality/TaiwanStockDelisting/"/>
         <xhtml:link rel="alternate" hreflang="zh" href="https://finmind.github.io/DataQuality/TaiwanStockDelisting/"/>
+    </url>
+    <url>
+        <loc>https://finmind.github.io/en/DataQuality/TaiwanStockDirectorShareholding/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://finmind.github.io/en/DataQuality/TaiwanStockDirectorShareholding/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://finmind.github.io/DataQuality/TaiwanStockDirectorShareholding/"/>
     </url>
     <url>
         <loc>https://finmind.github.io/en/DataQuality/TaiwanStockDispositionSecuritiesPeriod/</loc>
