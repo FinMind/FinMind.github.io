@@ -1236,6 +1236,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#director-shareholding-balance-taiwanstockdirectorshareholding-only-available-for-backer-sponsor-members" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Director Shareholding Balance TaiwanStockDirectorShareholding (only available for backer, sponsor members)
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3371,6 +3382,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#director-shareholding-balance-taiwanstockdirectorshareholding-only-available-for-backer-sponsor-members" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Director Shareholding Balance TaiwanStockDirectorShareholding (only available for backer, sponsor members)
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3393,7 +3415,7 @@
 
   <h1>Chip (Institutional)</h1>
 
-<p>In Taiwan stock chip data, we have 27 datasets as follows:</p>
+<p>In Taiwan stock chip data, we have 28 datasets as follows:</p>
 <ul>
 <li><a href="https://finmind.github.io/en/tutor/TaiwanMarket/Chip/#individual-stock-margin-purchase-short-sale-taiwanstockmarginpurchaseshortsale">Individual Stock Margin Purchase / Short Sale TaiwanStockMarginPurchaseShortSale</a></li>
 <li><a href="https://finmind.github.io/en/tutor/TaiwanMarket/Chip/#taiwan-total-market-margin-purchase-short-sale-taiwanstocktotalmarginpurchaseshortsale">Total Market Margin Purchase / Short Sale TaiwanStockTotalMarginPurchaseShortSale</a></li>
@@ -3424,6 +3446,7 @@
 <li><a href="https://finmind.github.io/en/tutor/TaiwanMarket/Chip/#disposition-securities-period-taiwanstockdispositionsecuritiesperiod-only-available-for-backer-sponsor-members">Disposition Securities Period TaiwanStockDispositionSecuritiesPeriod</a></li>
 <li><a href="https://finmind.github.io/en/tutor/TaiwanMarket/Chip/#day-trading-borrowing-fee-rate-taiwanstockdaytradingborrowingfeerate-only-available-for-backer-sponsor-members">Day Trading Borrowing Fee Rate TaiwanStockDayTradingBorrowingFeeRate</a></li>
 <li><a href="https://finmind.github.io/en/tutor/TaiwanMarket/Chip/#daily-stock-broker-concentration-taiwanstockbrokerdailyconcentration-only-available-for-sponsor-members">Daily Stock Broker Concentration TaiwanStockBrokerDailyConcentration</a></li>
+<li><a href="https://finmind.github.io/en/tutor/TaiwanMarket/Chip/#director-shareholding-balance-taiwanstockdirectorshareholding-only-available-for-backer-sponsor-members">Director Shareholding Balance TaiwanStockDirectorShareholding</a></li>
 </ul>
 <hr />
 <h4 id="individual-stock-margin-purchase-short-sale-taiwanstockmarginpurchaseshortsale">Individual Stock Margin Purchase / Short Sale TaiwanStockMarginPurchaseShortSale<a class="headerlink" href="#individual-stock-margin-purchase-short-sale-taiwanstockmarginpurchaseshortsale" title="Permanent link">&para;</a></h4>
@@ -10002,6 +10025,133 @@
 <a id="__codelineno-170-5" name="__codelineno-170-5" href="#__codelineno-170-5"></a>    top_buy_volume: int, # total net buy volume of the top_k net-buying brokers (shares)
 <a id="__codelineno-170-6" name="__codelineno-170-6" href="#__codelineno-170-6"></a>    top_sell_volume: int, # total net sell volume of the top_k net-selling brokers (shares, positive value)
 <a id="__codelineno-170-7" name="__codelineno-170-7" href="#__codelineno-170-7"></a>}
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<hr />
+<h4 id="director-shareholding-balance-taiwanstockdirectorshareholding-only-available-for-backer-sponsor-members">Director Shareholding Balance TaiwanStockDirectorShareholding (only available for <a href="https://finmindtrade.com/analysis/#/Sponsor/sponsor">backer, sponsor</a> members)<a class="headerlink" href="#director-shareholding-balance-taiwanstockdirectorshareholding-only-available-for-backer-sponsor-members" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Data range: 2013-01 ~ now</li>
+<li>Update frequency: <strong>Monthly</strong></li>
+<li>Source: MOPS (Market Observation Post System) Director/Supervisor Shareholding Balance Report</li>
+</ul>
+<div class="admonition example">
+<p class="admonition-title">Example</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="83:2"><input checked="checked" id="__tabbed_83_1" name="__tabbed_83" type="radio" /><input id="__tabbed_83_2" name="__tabbed_83" type="radio" /><div class="tabbed-labels"><label for="__tabbed_83_1">Python-request</label><label for="__tabbed_83_2">R</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-171-1" name="__codelineno-171-1" href="#__codelineno-171-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
+<a id="__codelineno-171-2" name="__codelineno-171-2" href="#__codelineno-171-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<a id="__codelineno-171-3" name="__codelineno-171-3" href="#__codelineno-171-3"></a><span class="n">url</span> <span class="o">=</span> <span class="s2">&quot;https://api.finmindtrade.com/api/v4/data&quot;</span>
+<a id="__codelineno-171-4" name="__codelineno-171-4" href="#__codelineno-171-4"></a><span class="n">token</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span> <span class="c1"># Refer to login to get the token</span>
+<a id="__codelineno-171-5" name="__codelineno-171-5" href="#__codelineno-171-5"></a><span class="n">headers</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;Authorization&quot;</span><span class="p">:</span> <span class="sa">f</span><span class="s2">&quot;Bearer </span><span class="si">{</span><span class="n">token</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">}</span>
+<a id="__codelineno-171-6" name="__codelineno-171-6" href="#__codelineno-171-6"></a><span class="n">parameter</span> <span class="o">=</span> <span class="p">{</span>
+<a id="__codelineno-171-7" name="__codelineno-171-7" href="#__codelineno-171-7"></a>    <span class="s2">&quot;dataset&quot;</span><span class="p">:</span> <span class="s2">&quot;TaiwanStockDirectorShareholding&quot;</span><span class="p">,</span>
+<a id="__codelineno-171-8" name="__codelineno-171-8" href="#__codelineno-171-8"></a>    <span class="s2">&quot;data_id&quot;</span><span class="p">:</span> <span class="s2">&quot;2330&quot;</span><span class="p">,</span>
+<a id="__codelineno-171-9" name="__codelineno-171-9" href="#__codelineno-171-9"></a>    <span class="s2">&quot;start_date&quot;</span><span class="p">:</span> <span class="s2">&quot;2025-01-01&quot;</span><span class="p">,</span>
+<a id="__codelineno-171-10" name="__codelineno-171-10" href="#__codelineno-171-10"></a>    <span class="s2">&quot;end_date&quot;</span><span class="p">:</span> <span class="s2">&quot;2025-10-31&quot;</span><span class="p">,</span>
+<a id="__codelineno-171-11" name="__codelineno-171-11" href="#__codelineno-171-11"></a><span class="p">}</span>
+<a id="__codelineno-171-12" name="__codelineno-171-12" href="#__codelineno-171-12"></a><span class="n">data</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="n">parameter</span><span class="p">)</span>
+<a id="__codelineno-171-13" name="__codelineno-171-13" href="#__codelineno-171-13"></a><span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
+<a id="__codelineno-171-14" name="__codelineno-171-14" href="#__codelineno-171-14"></a><span class="n">data</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s1">&#39;data&#39;</span><span class="p">])</span>
+<a id="__codelineno-171-15" name="__codelineno-171-15" href="#__codelineno-171-15"></a><span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-172-1" name="__codelineno-172-1" href="#__codelineno-172-1"></a><span class="nf">library</span><span class="p">(</span><span class="n">httr</span><span class="p">)</span>
+<a id="__codelineno-172-2" name="__codelineno-172-2" href="#__codelineno-172-2"></a><span class="nf">library</span><span class="p">(</span><span class="n">data.table</span><span class="p">)</span>
+<a id="__codelineno-172-3" name="__codelineno-172-3" href="#__codelineno-172-3"></a><span class="n">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&#39;https://api.finmindtrade.com/api/v4/data&#39;</span>
+<a id="__codelineno-172-4" name="__codelineno-172-4" href="#__codelineno-172-4"></a><span class="n">token</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="w"> </span><span class="c1"># Refer to login to get the token</span>
+<a id="__codelineno-172-5" name="__codelineno-172-5" href="#__codelineno-172-5"></a><span class="n">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">httr</span><span class="o">::</span><span class="nf">GET</span><span class="p">(</span>
+<a id="__codelineno-172-6" name="__codelineno-172-6" href="#__codelineno-172-6"></a><span class="w">    </span><span class="n">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">url</span><span class="p">,</span>
+<a id="__codelineno-172-7" name="__codelineno-172-7" href="#__codelineno-172-7"></a><span class="w">    </span><span class="n">query</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span>
+<a id="__codelineno-172-8" name="__codelineno-172-8" href="#__codelineno-172-8"></a><span class="w">        </span><span class="n">dataset</span><span class="o">=</span><span class="s">&quot;TaiwanStockDirectorShareholding&quot;</span><span class="p">,</span>
+<a id="__codelineno-172-9" name="__codelineno-172-9" href="#__codelineno-172-9"></a><span class="w">        </span><span class="n">data_id</span><span class="o">=</span><span class="w"> </span><span class="s">&quot;2330&quot;</span><span class="p">,</span>
+<a id="__codelineno-172-10" name="__codelineno-172-10" href="#__codelineno-172-10"></a><span class="w">        </span><span class="n">start_date</span><span class="o">=</span><span class="w"> </span><span class="s">&quot;2025-01-01&quot;</span><span class="p">,</span>
+<a id="__codelineno-172-11" name="__codelineno-172-11" href="#__codelineno-172-11"></a><span class="w">        </span><span class="n">end_date</span><span class="o">=</span><span class="s">&quot;2025-10-31&quot;</span>
+<a id="__codelineno-172-12" name="__codelineno-172-12" href="#__codelineno-172-12"></a><span class="w">    </span><span class="p">),</span>
+<a id="__codelineno-172-13" name="__codelineno-172-13" href="#__codelineno-172-13"></a><span class="w">    </span><span class="nf">add_headers</span><span class="p">(</span><span class="n">Authorization</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">paste</span><span class="p">(</span><span class="s">&quot;Bearer&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">token</span><span class="p">))</span>
+<a id="__codelineno-172-14" name="__codelineno-172-14" href="#__codelineno-172-14"></a><span class="p">)</span>
+<a id="__codelineno-172-15" name="__codelineno-172-15" href="#__codelineno-172-15"></a><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">content</span><span class="p">(</span><span class="n">response</span><span class="p">)</span>
+<a id="__codelineno-172-16" name="__codelineno-172-16" href="#__codelineno-172-16"></a><span class="n">df</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">data</span><span class="o">$</span><span class="n">data</span><span class="w"> </span><span class="o">%&gt;%</span>
+<a id="__codelineno-172-17" name="__codelineno-172-17" href="#__codelineno-172-17"></a><span class="nf">do.call</span><span class="p">(</span><span class="s">&#39;rbind&#39;</span><span class="p">,</span><span class="n">.</span><span class="p">)</span><span class="w"> </span><span class="o">%&gt;%</span>
+<a id="__codelineno-172-18" name="__codelineno-172-18" href="#__codelineno-172-18"></a><span class="n">data.table</span>
+<a id="__codelineno-172-19" name="__codelineno-172-19" href="#__codelineno-172-19"></a><span class="nf">head</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="admonition output">
+<p class="admonition-title">Output</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="84:2"><input checked="checked" id="__tabbed_84_1" name="__tabbed_84" type="radio" /><input id="__tabbed_84_2" name="__tabbed_84" type="radio" /><div class="tabbed-labels"><label for="__tabbed_84_1">DataFrame</label><label for="__tabbed_84_2">Schema</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"></th>
+<th style="text-align: left;">date</th>
+<th style="text-align: left;">stock_id</th>
+<th style="text-align: left;">title</th>
+<th style="text-align: left;">name</th>
+<th style="text-align: right;">shares_at_appointment</th>
+<th style="text-align: right;">shares_current</th>
+<th style="text-align: right;">shares_pledged</th>
+<th style="text-align: right;">pledge_ratio</th>
+<th style="text-align: right;">related_party_shares</th>
+<th style="text-align: right;">related_party_pledged</th>
+<th style="text-align: right;">related_party_pledge_ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">2025-10-31</td>
+<td style="text-align: left;">2330</td>
+<td style="text-align: left;">Chairman</td>
+<td style="text-align: left;">Wei</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">2025-10-31</td>
+<td style="text-align: left;">2330</td>
+<td style="text-align: left;">Vice Chairman</td>
+<td style="text-align: left;">Tseng</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-173-1" name="__codelineno-173-1" href="#__codelineno-173-1"></a>{
+<a id="__codelineno-173-2" name="__codelineno-173-2" href="#__codelineno-173-2"></a>    date: str, # date (end of month)
+<a id="__codelineno-173-3" name="__codelineno-173-3" href="#__codelineno-173-3"></a>    stock_id: str, # stock ID
+<a id="__codelineno-173-4" name="__codelineno-173-4" href="#__codelineno-173-4"></a>    title: str, # title (e.g. Chairman, Independent Director)
+<a id="__codelineno-173-5" name="__codelineno-173-5" href="#__codelineno-173-5"></a>    name: str, # name
+<a id="__codelineno-173-6" name="__codelineno-173-6" href="#__codelineno-173-6"></a>    shares_at_appointment: int, # shares held at time of appointment
+<a id="__codelineno-173-7" name="__codelineno-173-7" href="#__codelineno-173-7"></a>    shares_current: int, # current shares held
+<a id="__codelineno-173-8" name="__codelineno-173-8" href="#__codelineno-173-8"></a>    shares_pledged: int, # shares pledged
+<a id="__codelineno-173-9" name="__codelineno-173-9" href="#__codelineno-173-9"></a>    pledge_ratio: float, # pledge ratio (%)
+<a id="__codelineno-173-10" name="__codelineno-173-10" href="#__codelineno-173-10"></a>    related_party_shares: int, # related party total shares
+<a id="__codelineno-173-11" name="__codelineno-173-11" href="#__codelineno-173-11"></a>    related_party_pledged: int, # related party pledged shares
+<a id="__codelineno-173-12" name="__codelineno-173-12" href="#__codelineno-173-12"></a>    related_party_pledge_ratio: float, # related party pledge ratio (%)
+<a id="__codelineno-173-13" name="__codelineno-173-13" href="#__codelineno-173-13"></a>}
 </code></pre></div>
 </div>
 </div>
