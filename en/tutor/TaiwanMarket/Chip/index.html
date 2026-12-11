@@ -9212,7 +9212,7 @@
 <h4 id="taiwan-active-etf-list-taiwanstockactiveetfinfo">Taiwan Active ETF List TaiwanStockActiveETFInfo<a class="headerlink" href="#taiwan-active-etf-list-taiwanstockactiveetfinfo" title="Permanent link">&para;</a></h4>
 <ul>
 <li>This table lists Taiwan-listed active ETFs (TWSE-listed + TPEx OTC), including the ETF code, name, ETF category, and market type!</li>
-<li><code>category</code> is the ETF category: <code>domestic</code> (invests domestically) / <code>foreign</code> (invests cross-border)</li>
+<li><code>category</code> is the ETF category: <code>domestic</code> (invests domestically) / <code>foreign</code> (invests cross-border) / <code>bfIncome</code> (bond / income); empty string for TPEx (<code>tpex</code>) ETFs</li>
 <li><code>type</code> is the market type: <code>twse</code> (listed) / <code>tpex</code> (OTC)</li>
 </ul>
 <div class="admonition example">
@@ -9314,7 +9314,7 @@
 <a id="__codelineno-148-2" name="__codelineno-148-2" href="#__codelineno-148-2"></a>    date: str, # date
 <a id="__codelineno-148-3" name="__codelineno-148-3" href="#__codelineno-148-3"></a>    stock_id: str, # ETF code
 <a id="__codelineno-148-4" name="__codelineno-148-4" href="#__codelineno-148-4"></a>    stock_name: str, # ETF name
-<a id="__codelineno-148-5" name="__codelineno-148-5" href="#__codelineno-148-5"></a>    category: str, # ETF category (domestic / foreign)
+<a id="__codelineno-148-5" name="__codelineno-148-5" href="#__codelineno-148-5"></a>    category: str, # ETF category (domestic / foreign / bfIncome; empty for tpex)
 <a id="__codelineno-148-6" name="__codelineno-148-6" href="#__codelineno-148-6"></a>    type: str # market type (twse / tpex)
 <a id="__codelineno-148-7" name="__codelineno-148-7" href="#__codelineno-148-7"></a>}
 </code></pre></div>

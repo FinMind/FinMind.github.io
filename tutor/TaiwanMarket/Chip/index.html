@@ -9212,7 +9212,7 @@
 <h4 id="etf-taiwanstockactiveetfinfo">主動式ETF清單 TaiwanStockActiveETFInfo<a class="headerlink" href="#etf-taiwanstockactiveetfinfo" title="Permanent link">&para;</a></h4>
 <ul>
 <li>這張資料表列出台灣掛牌的主動式 ETF（上市 TWSE + 上櫃 TPEX）清單與基本資料，包含 ETF 代號、名稱、ETF 分類與市場別！</li>
-<li><code>category</code> 為 ETF 分類：<code>domestic</code>（國內投資）／<code>foreign</code>（跨國投資）</li>
+<li><code>category</code> 為 ETF 分類：<code>domestic</code>（國內投資）／<code>foreign</code>（跨國投資）／<code>bfIncome</code>（債券／收益型）；上櫃（<code>tpex</code>）ETF 為空字串</li>
 <li><code>type</code> 為市場別：<code>twse</code>（上市）／<code>tpex</code>（上櫃）</li>
 </ul>
 <div class="admonition example">
@@ -9314,7 +9314,7 @@
 <a id="__codelineno-148-2" name="__codelineno-148-2" href="#__codelineno-148-2"></a>    date: str, # 日期
 <a id="__codelineno-148-3" name="__codelineno-148-3" href="#__codelineno-148-3"></a>    stock_id: str, # ETF 代號
 <a id="__codelineno-148-4" name="__codelineno-148-4" href="#__codelineno-148-4"></a>    stock_name: str, # ETF 名稱
-<a id="__codelineno-148-5" name="__codelineno-148-5" href="#__codelineno-148-5"></a>    category: str, # ETF 分類（domestic 國內／foreign 跨國）
+<a id="__codelineno-148-5" name="__codelineno-148-5" href="#__codelineno-148-5"></a>    category: str, # ETF 分類（domestic 國內／foreign 跨國／bfIncome 債券／收益型；上櫃為空字串）
 <a id="__codelineno-148-6" name="__codelineno-148-6" href="#__codelineno-148-6"></a>    type: str # 市場別（twse 上市／tpex 上櫃）
 <a id="__codelineno-148-7" name="__codelineno-148-7" href="#__codelineno-148-7"></a>}
 </code></pre></div>
