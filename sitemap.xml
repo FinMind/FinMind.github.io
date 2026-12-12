@@ -764,11 +764,25 @@
         <xhtml:link rel="alternate" hreflang="en" href="https://finmind.github.io/en/DataQuality/TaiwanStockTotalInstitutionalInvestors/"/>
     </url>
     <url>
+        <loc>https://finmind.github.io/DataQuality/TaiwanStockTotalInstitutionalInvestorsTPEx/</loc>
+        <lastmod>2026-12-12</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://finmind.github.io/DataQuality/TaiwanStockTotalInstitutionalInvestorsTPEx/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://finmind.github.io/en/DataQuality/TaiwanStockTotalInstitutionalInvestorsTPEx/"/>
+    </url>
+    <url>
         <loc>https://finmind.github.io/DataQuality/TaiwanStockTotalMarginPurchaseShortSale/</loc>
         <lastmod>2026-12-12</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="zh" href="https://finmind.github.io/DataQuality/TaiwanStockTotalMarginPurchaseShortSale/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://finmind.github.io/en/DataQuality/TaiwanStockTotalMarginPurchaseShortSale/"/>
+    </url>
+    <url>
+        <loc>https://finmind.github.io/DataQuality/TaiwanStockTotalMarginPurchaseShortSaleTPEx/</loc>
+        <lastmod>2026-12-12</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://finmind.github.io/DataQuality/TaiwanStockTotalMarginPurchaseShortSaleTPEx/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://finmind.github.io/en/DataQuality/TaiwanStockTotalMarginPurchaseShortSaleTPEx/"/>
     </url>
     <url>
         <loc>https://finmind.github.io/DataQuality/TaiwanStockTotalReturnIndex/</loc>
@@ -1835,11 +1849,25 @@
         <xhtml:link rel="alternate" hreflang="zh" href="https://finmind.github.io/DataQuality/TaiwanStockTotalInstitutionalInvestors/"/>
     </url>
     <url>
+        <loc>https://finmind.github.io/en/DataQuality/TaiwanStockTotalInstitutionalInvestorsTPEx/</loc>
+        <lastmod>2026-12-12</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://finmind.github.io/en/DataQuality/TaiwanStockTotalInstitutionalInvestorsTPEx/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://finmind.github.io/DataQuality/TaiwanStockTotalInstitutionalInvestorsTPEx/"/>
+    </url>
+    <url>
         <loc>https://finmind.github.io/en/DataQuality/TaiwanStockTotalMarginPurchaseShortSale/</loc>
         <lastmod>2026-12-12</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://finmind.github.io/en/DataQuality/TaiwanStockTotalMarginPurchaseShortSale/"/>
         <xhtml:link rel="alternate" hreflang="zh" href="https://finmind.github.io/DataQuality/TaiwanStockTotalMarginPurchaseShortSale/"/>
+    </url>
+    <url>
+        <loc>https://finmind.github.io/en/DataQuality/TaiwanStockTotalMarginPurchaseShortSaleTPEx/</loc>
+        <lastmod>2026-12-12</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://finmind.github.io/en/DataQuality/TaiwanStockTotalMarginPurchaseShortSaleTPEx/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://finmind.github.io/DataQuality/TaiwanStockTotalMarginPurchaseShortSaleTPEx/"/>
     </url>
     <url>
         <loc>https://finmind.github.io/en/DataQuality/TaiwanStockTotalReturnIndex/</loc>
