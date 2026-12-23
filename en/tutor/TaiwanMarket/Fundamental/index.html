@@ -4508,12 +4508,12 @@
 <a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a>    date: str, # date
 <a id="__codelineno-40-3" name="__codelineno-40-3" href="#__codelineno-40-3"></a>    stock_id: str, # stock code
 <a id="__codelineno-40-4" name="__codelineno-40-4" href="#__codelineno-40-4"></a>    before_price: float32, # closing price before ex-dividend/ex-right
-<a id="__codelineno-40-5" name="__codelineno-40-5" href="#__codelineno-40-5"></a>    after_price: float32, # closing price after ex-dividend/ex-right
+<a id="__codelineno-40-5" name="__codelineno-40-5" href="#__codelineno-40-5"></a>    after_price: float32, # ex-right/ex-dividend reference price (exchange-published, not a traded price)
 <a id="__codelineno-40-6" name="__codelineno-40-6" href="#__codelineno-40-6"></a>    stock_and_cache_dividend: float32, # dividend value
-<a id="__codelineno-40-7" name="__codelineno-40-7" href="#__codelineno-40-7"></a>    stock_or_cache_dividend: float32, # right/dividend
+<a id="__codelineno-40-7" name="__codelineno-40-7" href="#__codelineno-40-7"></a>    stock_or_cache_dividend: str, # right/dividend type (TWSE: 權, 息, 權息; TPEx: 除權, 除息, 除權息)
 <a id="__codelineno-40-8" name="__codelineno-40-8" href="#__codelineno-40-8"></a>    max_price: float32, # limit-up price
 <a id="__codelineno-40-9" name="__codelineno-40-9" href="#__codelineno-40-9"></a>    min_price: float32, # limit-down price
-<a id="__codelineno-40-10" name="__codelineno-40-10" href="#__codelineno-40-10"></a>    open_price: float32, # open price
+<a id="__codelineno-40-10" name="__codelineno-40-10" href="#__codelineno-40-10"></a>    open_price: float32, # opening auction reference price (exchange-published, not the traded open)
 <a id="__codelineno-40-11" name="__codelineno-40-11" href="#__codelineno-40-11"></a>    reference_price: float32 # reference price after dividend deduction
 <a id="__codelineno-40-12" name="__codelineno-40-12" href="#__codelineno-40-12"></a>}
 </code></pre></div>
@@ -4671,12 +4671,12 @@
 <a id="__codelineno-44-2" name="__codelineno-44-2" href="#__codelineno-44-2"></a>    date: str, # date
 <a id="__codelineno-44-3" name="__codelineno-44-3" href="#__codelineno-44-3"></a>    stock_id: str, # stock code
 <a id="__codelineno-44-4" name="__codelineno-44-4" href="#__codelineno-44-4"></a>    before_price: float32, # closing price before ex-dividend/ex-right
-<a id="__codelineno-44-5" name="__codelineno-44-5" href="#__codelineno-44-5"></a>    after_price: float32, # closing price after ex-dividend/ex-right
+<a id="__codelineno-44-5" name="__codelineno-44-5" href="#__codelineno-44-5"></a>    after_price: float32, # ex-right/ex-dividend reference price (exchange-published, not a traded price)
 <a id="__codelineno-44-6" name="__codelineno-44-6" href="#__codelineno-44-6"></a>    stock_and_cache_dividend: float32, # dividend value
-<a id="__codelineno-44-7" name="__codelineno-44-7" href="#__codelineno-44-7"></a>    stock_or_cache_dividend: float32, # right/dividend
+<a id="__codelineno-44-7" name="__codelineno-44-7" href="#__codelineno-44-7"></a>    stock_or_cache_dividend: str, # right/dividend type (TWSE: 權, 息, 權息; TPEx: 除權, 除息, 除權息)
 <a id="__codelineno-44-8" name="__codelineno-44-8" href="#__codelineno-44-8"></a>    max_price: float32, # limit-up price
 <a id="__codelineno-44-9" name="__codelineno-44-9" href="#__codelineno-44-9"></a>    min_price: float32, # limit-down price
-<a id="__codelineno-44-10" name="__codelineno-44-10" href="#__codelineno-44-10"></a>    open_price: float32, # open price
+<a id="__codelineno-44-10" name="__codelineno-44-10" href="#__codelineno-44-10"></a>    open_price: float32, # opening auction reference price (exchange-published, not the traded open)
 <a id="__codelineno-44-11" name="__codelineno-44-11" href="#__codelineno-44-11"></a>    reference_price: float32 # reference price after dividend deduction
 <a id="__codelineno-44-12" name="__codelineno-44-12" href="#__codelineno-44-12"></a>}
 </code></pre></div>
