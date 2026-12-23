@@ -2539,7 +2539,7 @@
 </tr>
 <tr>
 <td>Check date</td>
-<td>2026-12-03</td>
+<td>2026-12-21</td>
 </tr>
 <tr>
 <td>Data type</td>
@@ -2547,11 +2547,11 @@
 </tr>
 <tr>
 <td>Data period</td>
-<td>2006-01-02 to 2026-12-03</td>
+<td>2006-01-02 to 2026-12-18</td>
 </tr>
 <tr>
 <td>Scope of this run</td>
-<td>19 queries, 10,428 rows checked</td>
+<td>19 queries, 10,450 rows checked</td>
 </tr>
 </tbody>
 </table>
@@ -2568,12 +2568,12 @@
 <tr>
 <td>Update timeliness</td>
 <td><span class="dq-pill dq-pill--pass">Passed</span></td>
-<td>Latest date 2026-12-03</td>
+<td>Latest date 2026-12-18</td>
 </tr>
 <tr>
 <td>Trading-day coverage</td>
 <td><span class="dq-pill dq-pill--note">Coverage note</span></td>
-<td>Checked day by day against the source's published dates: 69,783 id-days, 69,747 with data (99.9%); see coverage notes below</td>
+<td>Checked day by day against the source's published dates: 73,458 id-days, 73,422 with data (100.0%); see coverage notes below</td>
 </tr>
 <tr>
 <td>Make-up trading-day coverage</td>
@@ -2583,7 +2583,7 @@
 <tr>
 <td>Match rate vs. official sources</td>
 <td><span class="dq-pill dq-pill--note">Coverage note</span></td>
-<td>Full history (2006-01-02 to 2026-11-30) compared row by row with official public data: 69,702 of 69,783 match (99.88%)</td>
+<td>Full history (2006-01-02 to 2026-11-30) compared row by row with official public data: 73,115 of 73,458 match (99.53%)</td>
 </tr>
 <tr>
 <td>Cross-dataset consistency</td>
@@ -2615,7 +2615,7 @@
 <tr>
 <td>Value and key consistency</td>
 <td><span class="dq-pill dq-pill--pass">Passed</span></td>
-<td>10,428 rows checked, all rules passed</td>
+<td>10,450 rows checked, all rules passed</td>
 </tr>
 <tr>
 <td>Day-level content uniqueness</td>
@@ -2626,15 +2626,17 @@
 </table>
 <h2 id="coverage-notes">Coverage notes<a class="headerlink" href="#coverage-notes" title="Permanent link">&para;</a></h2>
 <ul>
-<li>When the source provides no cash or spot rate for a currency on a given day, that field is 0.</li>
-<li>Board rates are the bank's posted rates for the day and differ in timing and market from closing reference rates: during periods of sharp market moves (2007-07 to 2009-02, 2015-08 to 2016-01) the board midpoint of some currencies differs from the closing reference rate by more than 1%; in 2007-2008 the onshore and offshore Thai baht rates diverged, so the board rate and the closing reference rate are on different bases; on 2006-12-27 to 12-29 and 2007-12-27, 12-28 and 12-31 the official board did not quote KRW, CNY, IDR, MYR, PHP or VND, so these six currencies have no data on those dates; in historical board rates before 2008-11, cash and spot rates were recorded separately and on a few days were taken from different postings within the day, so the JPY cash selling rate can be slightly below the spot selling rate (by about 0.2% or less).</li>
-<li>On 2006-12-27 to 12-29 and 2007-12-27, 12-28 and 12-31 the official board did not quote KRW, CNY, IDR, MYR, PHP or VND, so these six currencies have no data on those dates.</li>
+<li>When the source provides no cash or spot rate for a currency on a given day, that field is 0. (Verified on 2026-12-01)</li>
+<li>Board rates are the bank's posted rates for the day and differ in timing and market from closing reference rates: during periods of sharp market moves (2007-07 to 2009-02, 2015-08 to 2016-01, and AUD on 2016-05-03 to 05-04) the board midpoint of some currencies differs from the closing reference rate by more than 1%; in 2007-2008 the onshore and offshore Thai baht rates diverged, so the board rate and the closing reference rate are on different bases; on 2006-12-27 to 12-29 and 2007-12-27, 12-28 and 12-31 the official board did not quote KRW, CNY, IDR, MYR, PHP or VND, so these six currencies have no data on those dates; in historical board rates before 2008-11, cash and spot rates were recorded separately and on a few days were taken from different postings within the day, so the JPY cash selling rate can be slightly below the spot selling rate (by about 0.2% or less). During mainland China's long holidays (e.g. 2020-05-04, 2020-10-07, 2022-05-03) the onshore renminbi market is closed, so the CNY board rate and the closing reference rate are taken at different times and can differ by more than 1%. (Verified on 2026-12-21)</li>
+<li>On 2006-12-27 to 12-29 and 2007-12-27, 12-28 and 12-31 the official board did not quote KRW, CNY, IDR, MYR, PHP or VND, so these six currencies have no data on those dates. (Verified on 2026-12-03)</li>
 </ul>
 <h2 id="data-maintenance-log">Data maintenance log<a class="headerlink" href="#data-maintenance-log" title="Permanent link">&para;</a></h2>
-<p>No recent maintenance notices for this dataset; see <a href="https://finmind.github.io/en/WhatIsNew/">What's New</a> for all notices.</p>
+<ul>
+<li>2026-12-03: updated from official sources (see <a href="https://finmind.github.io/en/WhatIsNew/#2026-12-03">What's New</a>)</li>
+</ul>
 <h2 id="reproduce-this-check">Reproduce this check<a class="headerlink" href="#reproduce-this-check" title="Permanent link">&para;</a></h2>
 <p>Send these parameters to <code>https://api.finmindtrade.com/api/v4/data</code> to verify on your own (your own token is required):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>dataset=TaiwanExchangeRate&amp;start_date=2026-12-03&amp;end_date=2026-12-03
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>dataset=TaiwanExchangeRate&amp;start_date=2026-12-18&amp;end_date=2026-12-18
 </code></pre></div>
 <hr />
 <p>All figures were obtained through the public FinMind API and official public data. Checks are sample-based and the conclusions apply to the sampled scope of this edition. See <a href="../Methodology/">Methodology</a> for how each check works.</p>

@@ -2539,7 +2539,7 @@
 </tr>
 <tr>
 <td>Check date</td>
-<td>2026-12-03</td>
+<td>2026-12-20</td>
 </tr>
 <tr>
 <td>Data type</td>
@@ -2547,11 +2547,11 @@
 </tr>
 <tr>
 <td>Data period</td>
-<td>1990-01-02 to 2026-12-01</td>
+<td>1990-01-02 to 2026-12-18</td>
 </tr>
 <tr>
 <td>Scope of this run</td>
-<td>84 queries, 388,145 rows checked</td>
+<td>84 queries, 401,341 rows checked</td>
 </tr>
 </tbody>
 </table>
@@ -2568,12 +2568,12 @@
 <tr>
 <td>Update timeliness</td>
 <td><span class="dq-pill dq-pill--pass">Passed</span></td>
-<td>Latest date 2026-12-01, updated on the publication schedule</td>
+<td>Latest date 2026-12-18, in sync with the most recent trading day</td>
 </tr>
 <tr>
 <td>Trading-day coverage</td>
 <td><span class="dq-pill dq-pill--pass">Passed</span></td>
-<td>56 trading days sampled, 56 with data (100.0%)</td>
+<td>57 trading days sampled, 57 with data (100.0%)</td>
 </tr>
 <tr>
 <td>Make-up trading-day coverage</td>
@@ -2583,7 +2583,7 @@
 <tr>
 <td>Match rate vs. official sources</td>
 <td><span class="dq-pill dq-pill--pass">Passed</span></td>
-<td>Sampled 2026-11; 2021-11; 2016-11 — compared row by row with the original values from the data source: 310 of 310 match (100.00%)</td>
+<td>Sampled 2026-11; 2021-11; 2016-11 — compared row by row with the original values from the data source: 638 of 638 match (100.00%)</td>
 </tr>
 <tr>
 <td>Cross-dataset consistency</td>
@@ -2615,7 +2615,7 @@
 <tr>
 <td>Value and key consistency</td>
 <td><span class="dq-pill dq-pill--note">Coverage note</span></td>
-<td>388,145 rows checked, consistent with the coverage notes below</td>
+<td>401,341 rows checked, consistent with the coverage notes below</td>
 </tr>
 <tr>
 <td>Day-level content uniqueness</td>
@@ -2626,15 +2626,15 @@
 </table>
 <h2 id="coverage-notes">Coverage notes<a class="headerlink" href="#coverage-notes" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Adjusted close (Adj_Close) is provided by the data source and is negative on a few early dates because of the source's adjustment calculation; use Close for actual prices.</li>
-<li>Price fields below 1 keep 6 decimal places and values of 1 or more keep 2. Prices in early years are adjusted backward for stock splits and contain more values below 1, so open/high/low/close show more decimal places in those years; the adjusted close (Adj_Close) is also adjusted backward for dividends, and the share of values below 1 differs from year to year, so its maximum number of decimal places differs across years.</li>
-<li>Open, high, low and close are provided by the data source; for some tickers (mostly warrants and thinly traded tickers) the open or close falls outside the day's high/low range, matching the data source. Prices for the most recent trading day are the values the data source provided at the time and are updated along with later updates from the data source. Among prices written before 2026-11-12, for a few tickers whose price history is no longer available from the data source (mostly warrants and delisted tickers), prices below 1 have 2 decimal places and prices below 0.005 are 0; exclude rows with a zero price when computing returns.</li>
+<li>Adjusted close (Adj_Close) is provided by the data source and is negative on a few early dates because of the source's adjustment calculation; use Close for actual prices. (Verified on 2026-11-12)</li>
+<li>Price fields below 1 keep 6 decimal places and values of 1 or more keep 2. Prices in early years are adjusted backward for stock splits and contain more values below 1, so open/high/low/close show more decimal places in those years; the adjusted close (Adj_Close) is also adjusted backward for dividends, and the share of values below 1 differs from year to year, so its maximum number of decimal places differs across years. (Verified on 2026-11-14)</li>
+<li>Open, high, low and close are provided by the data source; for some tickers (mostly warrants and thinly traded tickers) the open or close falls outside the day's high/low range, matching the data source. Prices for the most recent trading day are the values the data source provided at the time and are updated along with later updates from the data source. Among prices written before 2026-11-12, for a few tickers whose price history is no longer available from the data source (mostly warrants and delisted tickers), prices below 1 have 2 decimal places and prices below 0.005 are 0; exclude rows with a zero price when computing returns. (Verified on 2026-11-14)</li>
 </ul>
 <h2 id="data-maintenance-log">Data maintenance log<a class="headerlink" href="#data-maintenance-log" title="Permanent link">&para;</a></h2>
 <p>No recent maintenance notices for this dataset; see <a href="https://finmind.github.io/en/WhatIsNew/">What's New</a> for all notices.</p>
 <h2 id="reproduce-this-check">Reproduce this check<a class="headerlink" href="#reproduce-this-check" title="Permanent link">&para;</a></h2>
 <p>Send these parameters to <code>https://api.finmindtrade.com/api/v4/data</code> to verify on your own (your own token is required):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>dataset=USStockPrice&amp;start_date=2026-12-01&amp;end_date=2026-12-01
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>dataset=USStockPrice&amp;start_date=2026-12-18&amp;end_date=2026-12-18
 </code></pre></div>
 <hr />
 <p>All figures were obtained through the public FinMind API and official public data. Checks are sample-based and the conclusions apply to the sampled scope of this edition. See <a href="../Methodology/">Methodology</a> for how each check works.</p>

@@ -2539,7 +2539,7 @@
 </tr>
 <tr>
 <td>檢測日期</td>
-<td>2026-12-03</td>
+<td>2026-12-20</td>
 </tr>
 <tr>
 <td>資料類型</td>
@@ -2547,11 +2547,11 @@
 </tr>
 <tr>
 <td>資料期間</td>
-<td>1999-01-05 ～ 2026-12-02</td>
+<td>1999-01-05 ～ 2026-12-18</td>
 </tr>
 <tr>
 <td>本期驗證規模</td>
-<td>查詢 210 次、檢查 234,219 列</td>
+<td>查詢 208 次、檢查 235,188 列</td>
 </tr>
 </tbody>
 </table>
@@ -2568,7 +2568,7 @@
 <tr>
 <td>資料更新時效</td>
 <td><span class="dq-pill dq-pill--pass">通過</span></td>
-<td>最新資料日 2026-12-02，與最近交易日同步</td>
+<td>最新資料日 2026-12-18，與最近交易日同步</td>
 </tr>
 <tr>
 <td>交易日涵蓋率</td>
@@ -2588,7 +2588,7 @@
 <tr>
 <td>跨資料集一致性</td>
 <td><span class="dq-pill dq-pill--pass">通過</span></td>
-<td>交叉核對 9,700 筆，一致 9,700 筆（100.00%）：還原股價 × 除權息 9,700/9,700</td>
+<td>交叉核對 34,019 筆，一致 34,019 筆（100.00%）：還原股價 × 除權息 34,019/34,019</td>
 </tr>
 </tbody>
 </table>
@@ -2615,7 +2615,7 @@
 <tr>
 <td>數值與主鍵一致性</td>
 <td><span class="dq-pill dq-pill--note">資料特性說明</span></td>
-<td>檢查 234,219 列，符合下方資料特性說明</td>
+<td>檢查 235,188 列，符合下方資料特性說明</td>
 </tr>
 <tr>
 <td>每日內容獨立性</td>
@@ -2626,7 +2626,7 @@
 </table>
 <h2 id="_3">資料特性說明<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <ul>
-<li>興櫃股票的開盤參考價為前一交易日的成交均價，因此可能落在當日最高／最低價區間之外。</li>
+<li>興櫃股票的開盤參考價為前一交易日的成交均價，因此可能落在當日最高／最低價區間之外。（說明查證日期 2026-11-12）</li>
 </ul>
 <h2 id="_4">資料維護紀錄<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <ul>
@@ -2634,7 +2634,7 @@
 </ul>
 <h2 id="_5">可重現查詢<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <p>以下參數可直接帶入 <code>https://api.finmindtrade.com/api/v4/data</code> 自行驗證（需自備 token）：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>dataset=TaiwanStockPriceAdj&amp;start_date=2026-12-02&amp;end_date=2026-12-02
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>dataset=TaiwanStockPriceAdj&amp;start_date=2026-12-18&amp;end_date=2026-12-18
 </code></pre></div>
 <hr />
 <p>本報告所有數據皆透過 FinMind 公開 API 與官方公開資料取得，採抽樣方式驗證，結論適用於本期抽樣範圍。各項目的檢測方式見<a href="../Methodology/">檢測方法</a>。</p>

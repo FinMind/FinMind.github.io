@@ -3274,6 +3274,7 @@
 <ul>
 <li>This table mainly lists all Taiwan listed (TWSE), OTC (TPEx), and Emerging stocks, including stock names, codes, and industry categories!</li>
 <li>Data update time: <strong>1:30 daily</strong>. The actual update time is based on the API data.</li>
+<li>Data maintenance log: <a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockInfo">View past TaiwanStockInfo corrections and backfills</a></li>
 </ul>
 <details class="note">
 <summary>Transferred stocks keep multiple rows: take the row with the latest <code>date</code> as the current market</summary>
@@ -3408,6 +3409,7 @@
 <li>This table mainly lists all Taiwan listed (TWSE), OTC (TPEx), and Emerging stocks and warrants, including names, codes, and industry categories!</li>
 <li>Total record count exceeds 50,000.</li>
 <li>Data update time: <strong>1:30 daily</strong>. The actual update time is based on the API data.</li>
+<li>Data maintenance log: <a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockInfoWithWarrant">View past TaiwanStockInfoWithWarrant corrections and backfills</a></li>
 </ul>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
@@ -3538,6 +3540,7 @@
 <li>Provides the warrant underlying reference table. (Since it includes warrant data, the data volume is large and takes about a minute.)</li>
 <li>Covers both <strong>listed (TWSE) and OTC (TPEX)</strong> warrants' underlying (<code>target_stock_id</code>) reference; OTC warrant underlying history goes back to <strong>2011-01-03</strong>, so you can look up the warrants of a given underlying (including expired and code-reused historical warrants).</li>
 <li>Data update time: <strong>1:30 daily</strong>. The actual update time is based on the API data.</li>
+<li>Data maintenance log: <a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockInfoWithWarrantSummary">View past TaiwanStockInfoWithWarrantSummary corrections and backfills</a></li>
 </ul>
 <details class="note">
 <summary>A single warrant code may map to different underlying stocks</summary>
@@ -3717,6 +3720,7 @@
 <ul>
 <li>Provides Taiwan stock trading dates.</li>
 <li>Data update time: Monday to Friday 18:00. The actual update time is based on the API data.</li>
+<li>Data maintenance log: <a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockTradingDate">View past TaiwanStockTradingDate corrections and backfills</a></li>
 </ul>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
@@ -3811,6 +3815,7 @@
 <li>Provides daily trading information for Taiwan listed (TWSE), OTC (TPEx), and Emerging stocks!</li>
 <li>Data range: 1994-10-01 ~ now</li>
 <li>Data update time: <strong>Monday to Friday 17:30</strong>. The actual update time is based on the API data.</li>
+<li>Data maintenance log: <a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockPrice">View past TaiwanStockPrice corrections and backfills</a></li>
 </ul>
 <details class="warning">
 <summary>Emerging stocks: <code>open</code> is the <em>previous-day average price</em>, and may fall outside the day's high/low (not a data error)</summary>
@@ -4189,6 +4194,7 @@
 <li>Provides the daily after-hours fixed-price trading results (matched at the day's closing price) for each Taiwan listed (TWSE) and OTC (TPEx) security, including the trading price, volume, number of transactions, trading value, and the unfilled buy / sell volume remaining after matching</li>
 <li>Data range: 2004-12-24 ~ now (TWSE from 2004-12-24, TPEx from 2011-01-03)</li>
 <li>Data update time: <strong>Monday to Friday 15:00</strong>. The actual update time is based on the API data.</li>
+<li>Data maintenance log: <a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockAfterHoursFixedPriceTrading">View past TaiwanStockAfterHoursFixedPriceTrading corrections and backfills</a></li>
 </ul>
 <details class="note">
 <summary><code>volume</code>, <code>unfilled_buy_volume</code> and <code>unfilled_sell_volume</code> are in lots, not shares</summary>
@@ -4545,6 +4551,7 @@
 <li>Provides daily trading information for Taiwan listed (TWSE), OTC (TPEx), and Emerging stocks!</li>
 <li>Data range: 2000-01-01 ~ now</li>
 <li>Data update time: <strong>Monday to Friday 17:30</strong>. The actual update time is based on the API data.</li>
+<li>Data maintenance log: <a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockWeekPrice">View past TaiwanStockWeekPrice corrections and backfills</a></li>
 </ul>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
@@ -4793,6 +4800,7 @@
 <li>Provides daily trading information for Taiwan listed (TWSE), OTC (TPEx), and Emerging stocks!</li>
 <li>Data range: 2000-01-01 ~ now</li>
 <li>Data update time: <strong>Monday to Friday 17:30</strong>. The actual update time is based on the API data.</li>
+<li>Data maintenance log: <a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockMonthPrice">View past TaiwanStockMonthPrice corrections and backfills</a></li>
 </ul>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
@@ -5040,6 +5048,7 @@
 <ul>
 <li>Data range: 1994-10-01 ~ now</li>
 <li>Data update time: <strong>Monday to Friday 17:30</strong>. The actual update time is based on the API data.</li>
+<li>Data maintenance log: <a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockPriceAdj">View past TaiwanStockPriceAdj corrections and backfills</a></li>
 </ul>
 <details class="note">
 <summary>When the adjustment factor updates, and which day is the baseline</summary>
@@ -5397,6 +5406,7 @@
 <li>Some data is missing on these dates: 2018-12-22, 2019-02-20, 2019-02-21, 2019-02-22. In addition, 2019-05-16 only has data for a small number of ETFs.</li>
 <li>Ticks of TWSE-listed stocks are missing in some periods and cannot be filled in: several periods after the open on 2022-03-01 ~ 2022-03-10 (up to about 2 minutes), 2024-07-02 09:38:25 ~ 09:38:40, 2024-07-03 09:00:11 ~ 09:00:22, 2024-07-18 12:12:32 ~ 12:12:45, 2026-03-10 11:19:45 ~ 11:19:55.</li>
 <li>Enabling Async significantly reduces the data update time. In a Colab test, downloading 2,236 stocks took only 3 minutes 40 seconds.</li>
+<li>Data maintenance log: <a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockPriceTick">View past TaiwanStockPriceTick corrections and backfills</a></li>
 </ul>
 <details class="note">
 <summary>TickType has been corrected across the full history (2018-12-07 ~ 2023-03-10)</summary>
@@ -5739,6 +5749,7 @@
 <ul>
 <li>Data range: 2005-10-01 ~ now</li>
 <li>Data update time: <strong>Monday to Friday 18:00</strong>. The actual update time is based on the API data.</li>
+<li>Data maintenance log: <a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockPER">View past TaiwanStockPER corrections and backfills</a></li>
 </ul>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
@@ -6025,6 +6036,7 @@
 <p>(Due to the large data volume, each request only provides one day's data.)</p>
 <ul>
 <li>Data range: 2005-01-01 ~ now</li>
+<li>Data maintenance log: <a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockStatisticsOfOrderBookAndTrade">View past TaiwanStockStatisticsOfOrderBookAndTrade corrections and backfills</a></li>
 </ul>
 <details class="note">
 <summary>Scope of cumulative trades</summary>
@@ -6191,6 +6203,7 @@
 <p>(Due to the large data volume, each request only provides one day's data.)</p>
 <ul>
 <li>Data range: 2005-01-01 ~ now</li>
+<li>Data maintenance log: <a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanVariousIndicators5Seconds">View past TaiwanVariousIndicators5Seconds corrections and backfills</a></li>
 </ul>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
@@ -6324,6 +6337,7 @@
 <li>Data update time: the day-trading target list and the sell-first-then-buy marker (BuyAfterSale) are available before market open on the same day; the same-day day-trading volume/value (Volume, BuyAmount, SellAmount) is updated after market close at 21:30. The actual update time is based on the API data.</li>
 <li>Sell-first-then-buy marker BuyAfterSale: ＊ = sell-first-then-buy suspended (intraday only buy-first-then-sell is allowed; day trading is still permitted); Y / blank = both buy-first-then-sell and sell-first-then-buy are allowed</li>
 <li>Note: BuyAfterSale reflects the exchange-level eligibility for an individual security (i.e. whether the stock is on the suspended-sell-first list). Whether you can actually sell first still depends on your own account eligibility (completion of the required sell-first agreements and your trading quota) and your broker's current securities-lending availability. Therefore it is normal for a broker's software to show "buy-first-then-sell only" while this field shows both directions; the actual permission follows your individual broker's account eligibility and inventory</li>
+<li>Data maintenance log: <a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockDayTrading">View past TaiwanStockDayTrading corrections and backfills</a></li>
 </ul>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
@@ -6622,6 +6636,7 @@
 <ul>
 <li>Data range: 2003-01-01 ~ now</li>
 <li>Data update time: <strong>Monday to Friday 16:50</strong>. The actual update time is based on the API data.</li>
+<li>Data maintenance log: <a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockTotalReturnIndex">View past TaiwanStockTotalReturnIndex corrections and backfills</a></li>
 </ul>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
@@ -6750,6 +6765,7 @@
 <li>Data range: 2011-01-24 ~ now</li>
 <li>The average price is calculated over 2,500 trading days.</li>
 <li>Data update time: <strong>Monday to Friday 20:00</strong>. The actual update time is based on the API data.</li>
+<li>Data maintenance log: <a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStock10Year">View past TaiwanStock10Year corrections and backfills</a></li>
 </ul>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
@@ -7013,6 +7029,7 @@
 <li>Ticks of TWSE-listed stocks are missing in some periods and cannot be filled in: several periods after the open on 2022-03-01 ~ 2022-03-10 (up to about 2 minutes), 2024-07-02 09:38:25 ~ 09:38:40, 2024-07-03 09:00:11 ~ 09:00:22, 2024-07-18 12:12:32 ~ 12:12:45, 2026-03-10 11:19:45 ~ 11:19:55.</li>
 <li>Enabling Async significantly reduces the data update time. In a Colab test, downloading 2,175 stocks took only 2 minutes 31 seconds.</li>
 <li>Add the <code>period</code> parameter to get 5 / 10 / 15 / 30 / 60-minute K; see <a href="#taiwanstockkbar-period">Multi-period minute K</a>.</li>
+<li>Data maintenance log: <a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockKBar">View past TaiwanStockKBar corrections and backfills</a></li>
 </ul>
 <details class="note">
 <summary>This table also provides the TAIEX index minute K</summary>
@@ -7594,6 +7611,7 @@
 <p>(Due to the large data volume, each request only provides one day's data.)</p>
 <ul>
 <li>Data range: 2005-01-03 ~ now</li>
+<li>Data maintenance log: <a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockEvery5SecondsIndex">View past TaiwanStockEvery5SecondsIndex corrections and backfills</a></li>
 </ul>
 <details class="note">
 <summary>13:30:00 closing value, index name history and known gaps</summary>
@@ -7754,6 +7772,7 @@
 <ul>
 <li>Data range: 2011-10-06 ~ now</li>
 <li>Records announcements of trading suspension on individual stocks due to material information, shareholder meetings, disposition, etc., including suspension start date/time and expected resumption date/time.</li>
+<li>Data maintenance log: <a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockSuspended">View past TaiwanStockSuspended corrections and backfills</a></li>
 </ul>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
@@ -7856,6 +7875,7 @@
 <ul>
 <li>Data range: 2014-06-01 ~ now</li>
 <li>Records advance notices of suspension of "sell-first-then-buy" day trading on individual stocks, with common reasons including ex-rights and ex-dividend events, and includes the suspension start and end dates.</li>
+<li>Data maintenance log: <a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockDayTradingSuspension">View past TaiwanStockDayTradingSuspension corrections and backfills</a></li>
 </ul>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
@@ -7955,6 +7975,7 @@
 <ul>
 <li>Data range: 2000-01-01 ~ now</li>
 <li>Data update time: <strong>Monday to Friday 18:00</strong></li>
+<li>Data maintenance log: <a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockPriceLimit">View past TaiwanStockPriceLimit corrections and backfills</a></li>
 </ul>
 <div class="admonition example">
 <p class="admonition-title">Example</p>

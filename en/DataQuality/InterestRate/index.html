@@ -2539,7 +2539,7 @@
 </tr>
 <tr>
 <td>Check date</td>
-<td>2026-12-03</td>
+<td>2026-12-21</td>
 </tr>
 <tr>
 <td>Data type</td>
@@ -2547,11 +2547,11 @@
 </tr>
 <tr>
 <td>Data period</td>
-<td>1990-07-13 to 2026-09-17</td>
+<td>1990-07-13 to 2026-12-10</td>
 </tr>
 <tr>
 <td>Scope of this run</td>
-<td>18 queries, 509 rows checked</td>
+<td>18 queries, 510 rows checked</td>
 </tr>
 </tbody>
 </table>
@@ -2568,7 +2568,7 @@
 <tr>
 <td>Update timeliness</td>
 <td><span class="dq-pill dq-pill--pass">Passed</span></td>
-<td>Latest date 2026-09-17</td>
+<td>Latest date 2026-12-10</td>
 </tr>
 <tr>
 <td>Trading-day coverage</td>
@@ -2583,7 +2583,7 @@
 <tr>
 <td>Match rate vs. official sources</td>
 <td><span class="dq-pill dq-pill--pass">Passed</span></td>
-<td>Sampled since 2003 — compared row by row with official public data: 610 of 610 match (100.00%)</td>
+<td>Sampled since 2003 — compared row by row with official public data: 614 of 614 match (100.00%)</td>
 </tr>
 <tr>
 <td>Cross-dataset consistency</td>
@@ -2615,7 +2615,7 @@
 <tr>
 <td>Value and key consistency</td>
 <td><span class="dq-pill dq-pill--pass">Passed</span></td>
-<td>509 rows checked, all rules passed</td>
+<td>510 rows checked, all rules passed</td>
 </tr>
 <tr>
 <td>Day-level content uniqueness</td>
@@ -2626,13 +2626,13 @@
 </table>
 <h2 id="coverage-notes">Coverage notes<a class="headerlink" href="#coverage-notes" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Policy rates have one row per rate-change date only; periods in which a central bank left its rate unchanged (e.g. the U.S. Federal Reserve throughout 1993) have no rows.</li>
+<li>Policy rates have one row per rate-change date only; periods in which a central bank left its rate unchanged (e.g. the U.S. Federal Reserve throughout 1993) have no rows. (Verified on 2026-11-12)</li>
 </ul>
 <h2 id="data-maintenance-log">Data maintenance log<a class="headerlink" href="#data-maintenance-log" title="Permanent link">&para;</a></h2>
 <p>No recent maintenance notices for this dataset; see <a href="https://finmind.github.io/en/WhatIsNew/">What's New</a> for all notices.</p>
 <h2 id="reproduce-this-check">Reproduce this check<a class="headerlink" href="#reproduce-this-check" title="Permanent link">&para;</a></h2>
 <p>Send these parameters to <code>https://api.finmindtrade.com/api/v4/data</code> to verify on your own (your own token is required):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>dataset=InterestRate&amp;start_date=2026-09-17&amp;end_date=2026-09-17
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>dataset=InterestRate&amp;start_date=2026-12-10&amp;end_date=2026-12-10
 </code></pre></div>
 <hr />
 <p>All figures were obtained through the public FinMind API and official public data. Checks are sample-based and the conclusions apply to the sampled scope of this edition. See <a href="../Methodology/">Methodology</a> for how each check works.</p>

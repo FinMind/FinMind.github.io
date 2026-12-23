@@ -3274,6 +3274,7 @@
 <ul>
 <li>這張資料表主要是列出台灣所有，上市、上櫃、興櫃，的股票名稱，代碼和產業類別！</li>
 <li>資料更新時間 <strong>每天 1:30</strong>，實際更新時間以 API 資料為主</li>
+<li>資料維護紀錄：<a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockInfo">查看 TaiwanStockInfo 歷次資料校正與補上</a></li>
 </ul>
 <details class="note">
 <summary>轉板的股票會保留多列：請取 <code>date</code> 最新的那一列作為目前市場別</summary>
@@ -3408,6 +3409,7 @@
 <li>這張資料表主要是列出台灣所有，上市、上櫃、興櫃，的股票、權證名稱，代碼和產業類別！</li>
 <li>資料量超過 5 萬筆</li>
 <li>資料更新時間 <strong>每天 1:30</strong>，實際更新時間以 API 資料為主</li>
+<li>資料維護紀錄：<a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockInfoWithWarrant">查看 TaiwanStockInfoWithWarrant 歷次資料校正與補上</a></li>
 </ul>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
@@ -3538,6 +3540,7 @@
 <li>提供權證標的對照表。( 由於包含權證資料，資料量大，約需等一分鐘時間。 )</li>
 <li>涵蓋<strong>上市 (TWSE) 與上櫃 (TPEX)</strong> 權證的標的（母股 <code>target_stock_id</code>）對照；上櫃權證的標的對照歷史回溯至 <strong>2011-01-03</strong>，可用母股代碼反查其對應權證（含已到期、代碼重用的歷史權證）。</li>
 <li>資料更新時間 <strong>每天 1:30</strong>，實際更新時間以 API 資料為主</li>
+<li>資料維護紀錄：<a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockInfoWithWarrantSummary">查看 TaiwanStockInfoWithWarrantSummary 歷次資料校正與補上</a></li>
 </ul>
 <details class="note">
 <summary>同一檔權證代號可能對應不同的標的母股</summary>
@@ -3717,6 +3720,7 @@
 <ul>
 <li>提供台股交易日。</li>
 <li>資料更新時間-星期一至五 18:00，實際更新時間以 API 資料為主。</li>
+<li>資料維護紀錄：<a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockTradingDate">查看 TaiwanStockTradingDate 歷次資料校正與補上</a></li>
 </ul>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
@@ -3811,6 +3815,7 @@
 <li>提供台股，上市、上櫃、興櫃，的股票日成交資訊！</li>
 <li>資料區間：1994-10-01 ~ now</li>
 <li>資料更新時間 <strong>星期一至五 17:30</strong>，實際更新時間以 API 資料為主</li>
+<li>資料維護紀錄：<a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockPrice">查看 TaiwanStockPrice 歷次資料校正與補上</a></li>
 </ul>
 <details class="warning">
 <summary>興櫃個股：<code>open</code> 為「前日均價」，可能落在當日高低之外（非資料錯誤）</summary>
@@ -4189,6 +4194,7 @@
 <li>提供台股，上市、上櫃，每檔證券每日盤後定價交易（以當日收盤價撮合）的成交結果，包含成交價、成交量、成交筆數、成交金額，以及撮合後剩餘的未成交買量、賣量</li>
 <li>資料區間：2004-12-24 ~ now（上市自 2004-12-24、上櫃自 2011-01-03 起）</li>
 <li>資料更新時間 <strong>星期一至五 15:00</strong>，實際更新時間以 API 資料為主</li>
+<li>資料維護紀錄：<a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockAfterHoursFixedPriceTrading">查看 TaiwanStockAfterHoursFixedPriceTrading 歷次資料校正與補上</a></li>
 </ul>
 <details class="note">
 <summary><code>volume</code>、<code>unfilled_buy_volume</code>、<code>unfilled_sell_volume</code> 的單位是「張」，不是股</summary>
@@ -4545,6 +4551,7 @@
 <li>提供台股，上市、上櫃、興櫃，的股票日成交資訊！</li>
 <li>資料區間：2000-01-01 ~ now</li>
 <li>資料更新時間 <strong>星期一至五 17:30</strong>，實際更新時間以 API 資料為主</li>
+<li>資料維護紀錄：<a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockWeekPrice">查看 TaiwanStockWeekPrice 歷次資料校正與補上</a></li>
 </ul>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
@@ -4793,6 +4800,7 @@
 <li>提供台股，上市、上櫃、興櫃，的股票日成交資訊！</li>
 <li>資料區間：2000-01-01 ~ now</li>
 <li>資料更新時間 <strong>星期一至五 17:30</strong>，實際更新時間以 API 資料為主</li>
+<li>資料維護紀錄：<a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockMonthPrice">查看 TaiwanStockMonthPrice 歷次資料校正與補上</a></li>
 </ul>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
@@ -5040,6 +5048,7 @@
 <ul>
 <li>資料區間：1994-10-01 ~ now</li>
 <li>資料更新時間 <strong>星期一至五 17:30</strong>，實際更新時間以 API 資料為主</li>
+<li>資料維護紀錄：<a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockPriceAdj">查看 TaiwanStockPriceAdj 歷次資料校正與補上</a></li>
 </ul>
 <details class="note">
 <summary>還原因子的更新時點與基準日</summary>
@@ -5397,6 +5406,7 @@
 <li>部分資料缺失，缺失日期為：2018-12-22、2019-02-20、2019-02-21、2019-02-22；另 2019-05-16 僅有少數 ETF 的資料。</li>
 <li>部分時段上市股票的逐筆成交缺漏，無法補齊：2022-03-01 ~ 2022-03-10 開盤後數段（最長約 2 分鐘）、2024-07-02 09:38:25 ~ 09:38:40、2024-07-03 09:00:11 ~ 09:00:22、2024-07-18 12:12:32 ~ 12:12:45、2026-03-10 11:19:45 ~ 11:19:55。</li>
 <li>開啟 Async 功能，可大幅縮短資料更新時間，colab 實測 2236 檔股票，只需 3 分 40 秒即可完成下載。</li>
+<li>資料維護紀錄：<a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockPriceTick">查看 TaiwanStockPriceTick 歷次資料校正與補上</a></li>
 </ul>
 <details class="note">
 <summary>TickType 內外盤標記已全面修正（2018-12-07 ~ 2023-03-10）</summary>
@@ -5739,6 +5749,7 @@
 <ul>
 <li>資料區間：2005-10-01 ~ now</li>
 <li>資料更新時間 <strong>星期一至五 18:00</strong>，實際更新時間以 API 資料為主</li>
+<li>資料維護紀錄：<a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockPER">查看 TaiwanStockPER 歷次資料校正與補上</a></li>
 </ul>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
@@ -6025,6 +6036,7 @@
 <p>(由於資料量過大，單次請求只提供一天資料)</p>
 <ul>
 <li>資料區間：2005-01-01 ~ now</li>
+<li>資料維護紀錄：<a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockStatisticsOfOrderBookAndTrade">查看 TaiwanStockStatisticsOfOrderBookAndTrade 歷次資料校正與補上</a></li>
 </ul>
 <details class="note">
 <summary>累積成交的統計範圍</summary>
@@ -6191,6 +6203,7 @@
 <p>(由於資料量過大，單次請求只提供一天資料)</p>
 <ul>
 <li>資料區間：2005-01-01 ~ now</li>
+<li>資料維護紀錄：<a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanVariousIndicators5Seconds">查看 TaiwanVariousIndicators5Seconds 歷次資料校正與補上</a></li>
 </ul>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
@@ -6324,6 +6337,7 @@
 <li>資料更新時間：當日當沖標的名單與先賣後買標記（BuyAfterSale）於當日盤前即可取得；當日成交量值（Volume、BuyAmount、SellAmount）於收盤後 21:30 更新，實際更新時間以 API 資料為主</li>
 <li>先賣後買標記 BuyAfterSale：＊ = 暫停先賣後買（當日僅可先買後賣，仍可現股當沖）；Y / 空白 = 先買後賣、先賣後買皆可</li>
 <li>說明：BuyAfterSale 為交易所對「個股」層級的先賣後買資格（即該股是否被列入暫停先賣後買名單）。實際能否先賣後買，仍受您的帳戶資格（是否完成先賣後買相關簽署、交易額度）與券商當下券源是否充足影響。因此券商軟體顯示「僅可先買後賣」、而本欄位顯示皆可，屬正常現象，請依個別券商之帳戶資格與券源狀況為準</li>
+<li>資料維護紀錄：<a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockDayTrading">查看 TaiwanStockDayTrading 歷次資料校正與補上</a></li>
 </ul>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
@@ -6622,6 +6636,7 @@
 <ul>
 <li>資料區間：2003-01-01 ~ now</li>
 <li>資料更新時間 <strong>星期一至五 16:50</strong>，實際更新時間以 API 資料為主</li>
+<li>資料維護紀錄：<a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockTotalReturnIndex">查看 TaiwanStockTotalReturnIndex 歷次資料校正與補上</a></li>
 </ul>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
@@ -6750,6 +6765,7 @@
 <li>資料區間：2011-01-24 ~ now</li>
 <li>透過2500個交易日所計算出的平均價格</li>
 <li>資料更新時間 <strong>星期一至五 20:00</strong>，實際更新時間以 API 資料為主</li>
+<li>資料維護紀錄：<a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStock10Year">查看 TaiwanStock10Year 歷次資料校正與補上</a></li>
 </ul>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
@@ -7013,6 +7029,7 @@
 <li>部分時段上市股票的逐筆成交缺漏，無法補齊：2022-03-01 ~ 2022-03-10 開盤後數段（最長約 2 分鐘）、2024-07-02 09:38:25 ~ 09:38:40、2024-07-03 09:00:11 ~ 09:00:22、2024-07-18 12:12:32 ~ 12:12:45、2026-03-10 11:19:45 ~ 11:19:55。</li>
 <li>開啟 Async 功能，可大幅縮短資料更新時間，colab 實測 2175 檔股票，只需 2 分 31 秒即可完成下載。</li>
 <li>可加 <code>period</code> 參數取得 5 / 10 / 15 / 30 / 60 分 K，請見 <a href="#taiwanstockkbar-period">多週期分 K</a>。</li>
+<li>資料維護紀錄：<a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockKBar">查看 TaiwanStockKBar 歷次資料校正與補上</a></li>
 </ul>
 <details class="note">
 <summary>本表也提供加權指數（TAIEX）分 K</summary>
@@ -7594,6 +7611,7 @@
 <p>(由於資料量過大，單次請求只提供一天資料)</p>
 <ul>
 <li>資料區間：2005-01-03 ~ now</li>
+<li>資料維護紀錄：<a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockEvery5SecondsIndex">查看 TaiwanStockEvery5SecondsIndex 歷次資料校正與補上</a></li>
 </ul>
 <details class="note">
 <summary>13:30:00 收盤值、指數名稱沿革與已知缺漏</summary>
@@ -7754,6 +7772,7 @@
 <ul>
 <li>資料區間：2011-10-06 ~ now</li>
 <li>記錄個股因重大訊息、股東會、處置等原因暫停交易之公告，包含暫停交易日期時間及預計恢復交易日期時間</li>
+<li>資料維護紀錄：<a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockSuspended">查看 TaiwanStockSuspended 歷次資料校正與補上</a></li>
 </ul>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
@@ -7856,6 +7875,7 @@
 <ul>
 <li>資料區間：2014-06-01 ~ now</li>
 <li>記錄個股暫停「先賣後買」當日沖銷交易之預告，常見原因包含除權、除息等，包含暫停期間起訖日期</li>
+<li>資料維護紀錄：<a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockDayTradingSuspension">查看 TaiwanStockDayTradingSuspension 歷次資料校正與補上</a></li>
 </ul>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
@@ -7955,6 +7975,7 @@
 <ul>
 <li>資料區間：2000-01-01 ~ now</li>
 <li>資料更新時間 <strong>星期一至五 18:00</strong></li>
+<li>資料維護紀錄：<a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockPriceLimit">查看 TaiwanStockPriceLimit 歷次資料校正與補上</a></li>
 </ul>
 <div class="admonition example">
 <p class="admonition-title">Example</p>

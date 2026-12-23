@@ -3002,6 +3002,7 @@
 <ul>
 <li>資料區間：1990-03-01 ~ now</li>
 <li>資料涵蓋：上市、上櫃、興櫃公司，以 <code>stock_id</code> 區分（可搭配 <code>TaiwanStockInfo</code> 查詢市場別）</li>
+<li>資料維護紀錄：<a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockFinancialStatements">查看 TaiwanStockFinancialStatements 歷次資料校正與補上</a></li>
 </ul>
 <details class="note">
 <summary>金額單位、幣別與單季計算方式</summary>
@@ -3304,12 +3305,14 @@
 <ul>
 <li>資料區間：2011-12-01 ~ now</li>
 <li>資料涵蓋：上市、上櫃、興櫃公司，以 <code>stock_id</code> 區分（可搭配 <code>TaiwanStockInfo</code> 查詢市場別）</li>
+<li>資料維護紀錄：<a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockBalanceSheet">查看 TaiwanStockBalanceSheet 歷次資料校正與補上</a></li>
 </ul>
 <details class="note">
 <summary>金額單位、幣別與 <code>_per</code> 欄位</summary>
 <ul>
 <li><strong>幣別／單位</strong>：所有公司一律以<strong>新台幣</strong>列示（含 KY 外國公司），<code>value</code> 為<strong>元</strong>（財報原始單位新台幣千元，本表已乘以 1000）。</li>
 <li><strong>時點值</strong>：資產負債表為各季末當日的餘額，沒有單季／累計之分。</li>
+<li><strong>各季數值</strong>：與公開資訊觀測站該季財報相同，不採用隔年財報比較欄的重編數字。</li>
 <li><strong><code>_per</code> 結尾的 <code>type</code></strong>（例如 <code>TotalAssets_per</code>）：該科目占資產總額的百分比，單位為 %，不是金額；<code>TotalAssets_per</code> 即為 100。</li>
 </ul>
 </details>
@@ -3595,12 +3598,14 @@
 <ul>
 <li>資料區間：2008-06-01 ~ now</li>
 <li>資料涵蓋：上市、上櫃、興櫃公司，以 <code>stock_id</code> 區分（可搭配 <code>TaiwanStockInfo</code> 查詢市場別）</li>
+<li>資料維護紀錄：<a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockCashFlowsStatement">查看 TaiwanStockCashFlowsStatement 歷次資料校正與補上</a></li>
 </ul>
 <details class="note">
 <summary>金額單位、幣別與年初至今累計值</summary>
 <ul>
 <li><strong>幣別／單位</strong>：所有公司一律以<strong>新台幣</strong>列示（含 KY 外國公司），<code>value</code> 為<strong>元</strong>（財報原始單位新台幣千元，本表已乘以 1000）。</li>
 <li><strong>年初至今累計</strong>：與綜合損益表不同，本表<strong>沒有</strong>換算成單季，各季存放的是財報上<strong>年初至該季的累計數</strong>；12-31 即為全年數字。以 2330 2024 年 <code>CashFlowsFromOperatingActivities</code> 為例，四季依序為 4,363 / 8,140 / 12,060 / 18,262 億元。需要單季值時，請將同一年度相鄰兩季相減（Q1 不需相減）。</li>
+<li><strong>各季數值</strong>：與公開資訊觀測站該季財報相同，不採用隔年財報比較欄的重編數字。</li>
 </ul>
 </details>
 <div class="admonition example">
@@ -3884,6 +3889,7 @@
 <h4 id="taiwanstockdividend">股利政策表 TaiwanStockDividend<a class="headerlink" href="#taiwanstockdividend" title="Permanent link">&para;</a></h4>
 <ul>
 <li>資料區間：2005-05-01 ~ now</li>
+<li>資料維護紀錄：<a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockDividend">查看 TaiwanStockDividend 歷次資料校正與補上</a></li>
 </ul>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
@@ -4329,6 +4335,7 @@
 <h4 id="taiwanstockdividendresult">除權除息結果表 TaiwanStockDividendResult<a class="headerlink" href="#taiwanstockdividendresult" title="Permanent link">&para;</a></h4>
 <ul>
 <li>資料區間：2003-05-01 ~ now</li>
+<li>資料維護紀錄：<a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockDividendResult">查看 TaiwanStockDividendResult 歷次資料校正與補上</a></li>
 </ul>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
@@ -4682,6 +4689,7 @@
 <ul>
 <li>資料區間：2002-02-01 ~ now</li>
 <li>資料涵蓋：上市、上櫃、興櫃公司，以 <code>stock_id</code> 區分（可搭配 <code>TaiwanStockInfo</code> 查詢市場別）</li>
+<li>資料維護紀錄：<a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockMonthRevenue">查看 TaiwanStockMonthRevenue 歷次資料校正與補上</a></li>
 </ul>
 <details class="note">
 <summary><code>create_time</code> 自 2026-04-21 起才有值，且代表進入 FinMind 資料庫的時間</summary>
@@ -4998,6 +5006,7 @@
 <h4 id="taiwanstockcapitalreductionreferenceprice">減資恢復買賣參考價格 TaiwanStockCapitalReductionReferencePrice<a class="headerlink" href="#taiwanstockcapitalreductionreferenceprice" title="Permanent link">&para;</a></h4>
 <ul>
 <li>資料區間：2011-01-01 ~ now</li>
+<li>資料維護紀錄：<a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockCapitalReductionReferencePrice">查看 TaiwanStockCapitalReductionReferencePrice 歷次資料校正與補上</a></li>
 </ul>
 <details class="note">
 <summary>data_id（股票代碼）非必填</summary>
@@ -5085,6 +5094,7 @@
 <ul>
 <li>資料區間：2004-01-01 ~ now</li>
 <li>資料更新時間 <strong>星期一至五 23:30</strong>，實際更新時間以 API 資料為主</li>
+<li>資料維護紀錄：<a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockMarketValue">查看 TaiwanStockMarketValue 歷次資料校正與補上</a></li>
 </ul>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
@@ -5324,6 +5334,7 @@
 <ul>
 <li>資料區間：2001-01-01 ~ now</li>
 <li>資料更新時間 <strong>星期一至五 23:30</strong>，實際更新時間以 API 資料為主</li>
+<li>資料維護紀錄：<a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockDelisting">查看 TaiwanStockDelisting 歷次資料校正與補上</a></li>
 </ul>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
@@ -5458,6 +5469,7 @@
 <ul>
 <li>資料區間：2024-10-30 ~ now</li>
 <li>資料更新時間 <strong>每月1,2,3,28,29,30,31 23:45</strong>，實際更新時間以 API 資料為主</li>
+<li>資料維護紀錄：<a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockMarketValueWeight">查看 TaiwanStockMarketValueWeight 歷次資料校正與補上</a></li>
 </ul>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
@@ -5703,6 +5715,7 @@
 <ul>
 <li>提供台股分割後參考價。</li>
 <li>資料更新時間-星期一至五 18:00，實際更新時間以 API 資料為主。</li>
+<li>資料維護紀錄：<a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockSplitPrice">查看 TaiwanStockSplitPrice 歷次資料校正與補上</a></li>
 </ul>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
@@ -5833,6 +5846,7 @@
 <h4 id="taiwanstockparvaluechange">台灣股票變更面額恢復買賣參考價格 TaiwanStockParValueChange<a class="headerlink" href="#taiwanstockparvaluechange" title="Permanent link">&para;</a></h4>
 <ul>
 <li>資料區間：2020-01-01 ~ now</li>
+<li>資料維護紀錄：<a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockParValueChange">查看 TaiwanStockParValueChange 歷次資料校正與補上</a></li>
 </ul>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
@@ -5989,6 +6003,7 @@
 <li>資料區間：財務報告書 2013-03-31 ~ now（2013 年第一季起，每季一份）；股東會年報 2013-12-31 ~ now（2013 年度起，每年一份）</li>
 <li>透過 <code>/api/v4/storage_objects</code> 一次下載一個檔案，輸入 <code>data_id</code>（股票代號）、<code>year</code>（西元年）、<code>quarter</code>（季別 1～4）、<code>report_category</code>（報告類別），四者皆必填；不提供全市場下載。</li>
 <li><code>quarter=1</code>～<code>3</code> 為該季財務報告書；<code>quarter=4</code> 有年度財務報告書（<code>financial_report</code>）與股東會年報（<code>annual_report</code>）。</li>
+<li>資料維護紀錄：<a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockFinancialReportFile">查看 TaiwanStockFinancialReportFile 歷次資料校正與補上</a></li>
 </ul>
 <details class="note">
 <summary>下載參數與回應</summary>

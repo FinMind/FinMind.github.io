@@ -3002,6 +3002,7 @@
 <ul>
 <li>Data range: 1990-03-01 ~ now</li>
 <li>Coverage: listed (TWSE), OTC (TPEx) and emerging market companies, distinguished by <code>stock_id</code> (use <code>TaiwanStockInfo</code> to look up market type)</li>
+<li>Data maintenance log: <a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockFinancialStatements">View past TaiwanStockFinancialStatements corrections and backfills</a></li>
 </ul>
 <details class="note">
 <summary>Amount unit, currency and how single-quarter values are derived</summary>
@@ -3304,12 +3305,14 @@
 <ul>
 <li>Data range: 2011-12-01 ~ now</li>
 <li>Coverage: listed (TWSE), OTC (TPEx) and emerging market companies, distinguished by <code>stock_id</code> (use <code>TaiwanStockInfo</code> to look up market type)</li>
+<li>Data maintenance log: <a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockBalanceSheet">View past TaiwanStockBalanceSheet corrections and backfills</a></li>
 </ul>
 <details class="note">
 <summary>Amount unit, currency and the <code>_per</code> items</summary>
 <ul>
 <li><strong>Currency / unit</strong>: all companies are reported in <strong>New Taiwan Dollars (TWD)</strong>, including foreign (KY) companies. <code>value</code> is in <strong>TWD (dollars)</strong> — the statements report thousand TWD, and this table multiplies by 1000.</li>
 <li><strong>Point-in-time values</strong>: the balance sheet shows balances as of each quarter-end date, so there is no single-quarter vs. cumulative distinction.</li>
+<li><strong>Quarterly values</strong>: each quarter matches that quarter's own financial report on MOPS; restated comparative figures from the following year's report are not used.</li>
 <li><strong><code>type</code> values ending in <code>_per</code></strong> (e.g. <code>TotalAssets_per</code>): the item as a percentage of total assets, in %, not an amount. <code>TotalAssets_per</code> is 100.</li>
 </ul>
 </details>
@@ -3595,12 +3598,14 @@
 <ul>
 <li>Data range: 2008-06-01 ~ now</li>
 <li>Coverage: listed (TWSE), OTC (TPEx) and emerging market companies, distinguished by <code>stock_id</code> (use <code>TaiwanStockInfo</code> to look up market type)</li>
+<li>Data maintenance log: <a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockCashFlowsStatement">View past TaiwanStockCashFlowsStatement corrections and backfills</a></li>
 </ul>
 <details class="note">
 <summary>Amount unit, currency and year-to-date cumulative values</summary>
 <ul>
 <li><strong>Currency / unit</strong>: all companies are reported in <strong>New Taiwan Dollars (TWD)</strong>, including foreign (KY) companies. <code>value</code> is in <strong>TWD (dollars)</strong> — the statements report thousand TWD, and this table multiplies by 1000.</li>
 <li><strong>Year-to-date cumulative</strong>: unlike the income statement, this table is <strong>not</strong> converted to single quarters. Each quarter stores the <strong>year-to-date cumulative amount</strong> as reported, so the 12-31 row is the full-year figure. For example, 2330's 2024 <code>CashFlowsFromOperatingActivities</code> is 436.3 / 814.0 / 1,206.0 / 1,826.2 billion TWD. To get single-quarter values, subtract the previous quarter within the same fiscal year (Q1 needs no subtraction).</li>
+<li><strong>Quarterly values</strong>: each quarter matches that quarter's own financial report on MOPS; restated comparative figures from the following year's report are not used.</li>
 </ul>
 </details>
 <div class="admonition example">
@@ -3884,6 +3889,7 @@
 <h4 id="dividend-policy-table-taiwanstockdividend">Dividend Policy Table TaiwanStockDividend<a class="headerlink" href="#dividend-policy-table-taiwanstockdividend" title="Permanent link">&para;</a></h4>
 <ul>
 <li>Data range: 2005-05-01 ~ now</li>
+<li>Data maintenance log: <a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockDividend">View past TaiwanStockDividend corrections and backfills</a></li>
 </ul>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
@@ -4329,6 +4335,7 @@
 <h4 id="ex-dividendex-right-result-table-taiwanstockdividendresult">Ex-Dividend/Ex-Right Result Table TaiwanStockDividendResult<a class="headerlink" href="#ex-dividendex-right-result-table-taiwanstockdividendresult" title="Permanent link">&para;</a></h4>
 <ul>
 <li>Data range: 2003-05-01 ~ now</li>
+<li>Data maintenance log: <a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockDividendResult">View past TaiwanStockDividendResult corrections and backfills</a></li>
 </ul>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
@@ -4682,6 +4689,7 @@
 <ul>
 <li>Data range: 2002-02-01 ~ now</li>
 <li>Coverage: listed (TWSE), OTC (TPEx) and emerging market companies, distinguished by <code>stock_id</code> (use <code>TaiwanStockInfo</code> to look up market type)</li>
+<li>Data maintenance log: <a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockMonthRevenue">View past TaiwanStockMonthRevenue corrections and backfills</a></li>
 </ul>
 <details class="note">
 <summary><code>create_time</code> only exists from 2026-04-21 onwards, and reflects when the row entered the FinMind database</summary>
@@ -4998,6 +5006,7 @@
 <h4 id="capital-reduction-resumption-reference-price-taiwanstockcapitalreductionreferenceprice">Capital Reduction Resumption Reference Price TaiwanStockCapitalReductionReferencePrice<a class="headerlink" href="#capital-reduction-resumption-reference-price-taiwanstockcapitalreductionreferenceprice" title="Permanent link">&para;</a></h4>
 <ul>
 <li>Data range: 2011-01-01 ~ now</li>
+<li>Data maintenance log: <a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockCapitalReductionReferencePrice">View past TaiwanStockCapitalReductionReferencePrice corrections and backfills</a></li>
 </ul>
 <details class="note">
 <summary>data_id (stock id) is not required</summary>
@@ -5085,6 +5094,7 @@
 <ul>
 <li>Data range: 2004-01-01 ~ now</li>
 <li>Data update time: <strong>Monday to Friday 23:30</strong>. The actual update time is based on the API data.</li>
+<li>Data maintenance log: <a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockMarketValue">View past TaiwanStockMarketValue corrections and backfills</a></li>
 </ul>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
@@ -5324,6 +5334,7 @@
 <ul>
 <li>Data range: 2001-01-01 ~ now</li>
 <li>Data update time: <strong>Monday to Friday 23:30</strong>. The actual update time is based on the API data.</li>
+<li>Data maintenance log: <a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockDelisting">View past TaiwanStockDelisting corrections and backfills</a></li>
 </ul>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
@@ -5458,6 +5469,7 @@
 <ul>
 <li>Data range: 2024-10-30 ~ now</li>
 <li>Data update time: <strong>23:45 on the 1st, 2nd, 3rd, 28th, 29th, 30th, and 31st of each month</strong>. The actual update time is based on the API data.</li>
+<li>Data maintenance log: <a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockMarketValueWeight">View past TaiwanStockMarketValueWeight corrections and backfills</a></li>
 </ul>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
@@ -5703,6 +5715,7 @@
 <ul>
 <li>Provides Taiwan stock post-split reference prices.</li>
 <li>Data update time: Monday to Friday 18:00. The actual update time is based on the API data.</li>
+<li>Data maintenance log: <a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockSplitPrice">View past TaiwanStockSplitPrice corrections and backfills</a></li>
 </ul>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
@@ -5833,6 +5846,7 @@
 <h4 id="taiwan-stock-par-value-change-resumption-reference-price-taiwanstockparvaluechange">Taiwan Stock Par Value Change Resumption Reference Price TaiwanStockParValueChange<a class="headerlink" href="#taiwan-stock-par-value-change-resumption-reference-price-taiwanstockparvaluechange" title="Permanent link">&para;</a></h4>
 <ul>
 <li>Data range: 2020-01-01 ~ now</li>
+<li>Data maintenance log: <a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockParValueChange">View past TaiwanStockParValueChange corrections and backfills</a></li>
 </ul>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
@@ -5989,6 +6003,7 @@
 <li>Data range: financial reports 2013-03-31 ~ now (from 2013 Q1, one per quarter); annual reports 2013-12-31 ~ now (from fiscal year 2013, one per year)</li>
 <li>Download one file per request via <code>/api/v4/storage_objects</code> with <code>data_id</code> (stock id), <code>year</code> (calendar year), <code>quarter</code> (1 to 4) and <code>report_category</code>; all four are required. Whole-market downloads are not supported.</li>
 <li><code>quarter=1</code> to <code>3</code> is the financial report for that quarter; <code>quarter=4</code> has the annual financial report (<code>financial_report</code>) and the annual shareholders' meeting report (<code>annual_report</code>).</li>
+<li>Data maintenance log: <a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockFinancialReportFile">View past TaiwanStockFinancialReportFile corrections and backfills</a></li>
 </ul>
 <details class="note">
 <summary>Download parameters and response</summary>

@@ -2535,11 +2535,11 @@
 <tbody>
 <tr>
 <td>驗證結果</td>
-<td><span class="dq-pill dq-pill--ok">已驗證・附資料特性說明</span></td>
+<td><span class="dq-pill dq-pill--ok">已驗證</span></td>
 </tr>
 <tr>
 <td>檢測日期</td>
-<td>2026-12-12</td>
+<td>2026-12-20</td>
 </tr>
 <tr>
 <td>資料類型</td>
@@ -2547,11 +2547,11 @@
 </tr>
 <tr>
 <td>資料期間</td>
-<td>2003-08-01 ～ 2026-12-11</td>
+<td>2003-08-01 ～ 2026-12-18</td>
 </tr>
 <tr>
 <td>本期驗證規模</td>
-<td>查詢 34 次、檢查 17,253 列</td>
+<td>查詢 163 次、檢查 303 列</td>
 </tr>
 </tbody>
 </table>
@@ -2568,12 +2568,12 @@
 <tr>
 <td>資料更新時效</td>
 <td><span class="dq-pill dq-pill--pass">通過</span></td>
-<td>最新資料日 2026-12-11，與最近交易日同步</td>
+<td>最新資料日 2026-12-18，與最近交易日同步</td>
 </tr>
 <tr>
 <td>交易日涵蓋率</td>
 <td><span class="dq-pill dq-pill--pass">通過</span></td>
-<td>全期 5,751 個交易日逐日查核，有資料 5,751（100.0%）</td>
+<td>抽樣 78 個交易日，有資料 78（100.0%）</td>
 </tr>
 <tr>
 <td>補行交易日涵蓋</td>
@@ -2582,8 +2582,8 @@
 </tr>
 <tr>
 <td>與官方來源一致率</td>
-<td><span class="dq-pill dq-pill--pass">通過</span></td>
-<td>抽樣 19 個交易日（含 2003-08-01、2004-10-27、2007-01-02、2013-07-03、2018-01-12、2023-12-19、2026-12-11 等各時期代表日），逐欄對照官方公開資料：交叉核對 285 欄，一致 285 欄（100.00%）</td>
+<td><span class="dq-pill dq-pill--planned">規劃中</span></td>
+<td>規劃於後續納入官方來源交叉核對</td>
 </tr>
 <tr>
 <td>跨資料集一致性</td>
@@ -2605,7 +2605,7 @@
 <tr>
 <td>查詢方式一致性</td>
 <td><span class="dq-pill dq-pill--pass">通過</span></td>
-<td>單日、區間查詢結果一致：抽樣 10 個單日、4 個年度區間，與全期查詢同日資料逐列相同</td>
+<td>單日、區間、指定代號查詢結果一致</td>
 </tr>
 <tr>
 <td>欄位格式一致性</td>
@@ -2614,8 +2614,8 @@
 </tr>
 <tr>
 <td>數值與主鍵一致性</td>
-<td><span class="dq-pill dq-pill--note">資料特性說明</span></td>
-<td>檢查 17,253 列：數值非負、每日融資、融券、融資金額各一列；融資與融券張數餘額勾稽全數相符，融資金額依官方仟元單位發布，見下方說明</td>
+<td><span class="dq-pill dq-pill--pass">通過</span></td>
+<td>檢查 303 列，全部規則通過</td>
 </tr>
 <tr>
 <td>每日內容獨立性</td>
@@ -2626,14 +2626,13 @@
 </table>
 <h2 id="_3">資料特性說明<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <ul>
-<li>融資金額官方以仟元為單位發布，以「前日餘額＋買進−賣出−現金償還＝今日餘額」勾稽時，少數日期會有 ±1 仟元的進位差，數值與官方公開資料一致。</li>
-<li>官方報表的「前日餘額」為官方調整後的數值，可能與前一交易日的「今日餘額」略有不同，FinMind 依官方發布數值收錄。</li>
+<li>融資金額官方以仟元為單位發布，以「前日餘額＋買進－賣出－現金償還＝今日餘額」勾稽時，少數日期會有 ±1 仟元的進位差，數值與官方公開資料一致。官方報表的「前日餘額」為官方調整後的數值，可能與前一交易日的「今日餘額」略有不同，FinMind 依官方發布數值收錄。（說明查證日期 2026-12-12）</li>
 </ul>
 <h2 id="_4">資料維護紀錄<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <p>本資料集近期沒有資料維護公告；所有公告見<a href="https://finmind.github.io/WhatIsNew/">更新公告</a>。</p>
 <h2 id="_5">可重現查詢<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <p>以下參數可直接帶入 <code>https://api.finmindtrade.com/api/v4/data</code> 自行驗證（需自備 token）：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>dataset=TaiwanStockTotalMarginPurchaseShortSaleTPEx&amp;start_date=2026-12-11&amp;end_date=2026-12-11
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>dataset=TaiwanStockTotalMarginPurchaseShortSaleTPEx&amp;start_date=2026-12-18&amp;end_date=2026-12-18
 </code></pre></div>
 <hr />
 <p>本報告所有數據皆透過 FinMind 公開 API 與官方公開資料取得，採抽樣方式驗證，結論適用於本期抽樣範圍。各項目的檢測方式見<a href="../Methodology/">檢測方法</a>。</p>
