@@ -5056,6 +5056,17 @@
 <p>除權息、減資、股票分割、面額變更等事件，其還原係數於<strong>事件當日的盤後更新時即納入計算</strong>，不會延後至次一交易日才反映。</p>
 <p>若事件的排定日遇全市場休市（例如颱風停市）而順延，還原調整以<strong>實際發生交易的日期</strong>為準，而非原定日期。</p>
 </details>
+<details class="note">
+<summary>還原所依據的事件與起始日</summary>
+<p>還原股價依下列事件計算，各事件納入還原的起始日如下：</p>
+<ul>
+<li><strong>除權息</strong>：上市 2003-05-05 起、上櫃 2007-12-17 起</li>
+<li><strong>減資</strong>：上市 2011-01-25 起、上櫃 2013-01-16 起</li>
+<li><strong>面額變更</strong>：2019-09-09 起（首例）</li>
+</ul>
+<p>在上述日期之前的事件沒有納入還原，因此更早期間的還原價與原始價為固定比例。</p>
+<p>除權息結果（<code>TaiwanStockDividendResult</code>）的 <code>date</code> 為官方排定日；遇休市順延時，還原股價自動對齊實際恢復交易日（例：1701 除息排定日 2024-07-25 遇休市，還原調整落在 2024-07-26）。</p>
+</details>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="25:4"><input checked="checked" id="__tabbed_25_1" name="__tabbed_25" type="radio" /><input id="__tabbed_25_2" name="__tabbed_25" type="radio" /><input id="__tabbed_25_3" name="__tabbed_25" type="radio" /><input id="__tabbed_25_4" name="__tabbed_25" type="radio" /><div class="tabbed-labels"><label for="__tabbed_25_1">Package</label><label for="__tabbed_25_2">Python-request</label><label for="__tabbed_25_3">R</label><label for="__tabbed_25_4">Package-Async</label></div>

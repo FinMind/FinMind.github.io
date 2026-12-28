@@ -5056,6 +5056,17 @@
 <p>For ex-dividend / ex-rights, capital reduction, stock split and par value change events, the adjustment factor is applied <strong>in the post-close update on the event day itself</strong>; it is not deferred to the next trading day.</p>
 <p>If a scheduled event date falls on a market-wide closure (a typhoon suspension, for example) and is postponed, the adjustment follows <strong>the day trading actually took place</strong>, not the originally scheduled date.</p>
 </details>
+<details class="note">
+<summary>Events used for adjustment and their start dates</summary>
+<p>Adjusted prices are computed from the events below; each event type is included from the following start date:</p>
+<ul>
+<li><strong>Ex-dividend / ex-rights</strong>: TWSE-listed from 2003-05-05, TPEx-listed from 2007-12-17</li>
+<li><strong>Capital reduction</strong>: TWSE-listed from 2011-01-25, TPEx-listed from 2013-01-16</li>
+<li><strong>Par value change</strong>: from 2019-09-09 (the first case)</li>
+</ul>
+<p>Events before these dates are not included in the adjustment, so for earlier periods the adjusted price is a fixed ratio of the raw price.</p>
+<p>The <code>date</code> in the ex-dividend results (<code>TaiwanStockDividendResult</code>) is the officially scheduled date; if trading is suspended on that day and the event is postponed, the adjusted price automatically aligns with the day trading actually resumes (e.g. 1701 was scheduled to go ex-dividend on 2024-07-25, a market closure day, and the adjustment falls on 2024-07-26).</p>
+</details>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="25:4"><input checked="checked" id="__tabbed_25_1" name="__tabbed_25" type="radio" /><input id="__tabbed_25_2" name="__tabbed_25" type="radio" /><input id="__tabbed_25_3" name="__tabbed_25" type="radio" /><input id="__tabbed_25_4" name="__tabbed_25" type="radio" /><div class="tabbed-labels"><label for="__tabbed_25_1">Package</label><label for="__tabbed_25_2">Python-request</label><label for="__tabbed_25_3">R</label><label for="__tabbed_25_4">Package-Async</label></div>

@@ -3303,8 +3303,8 @@
 <hr />
 <h4 id="balance-sheet-taiwanstockbalancesheet">Balance Sheet TaiwanStockBalanceSheet<a class="headerlink" href="#balance-sheet-taiwanstockbalancesheet" title="Permanent link">&para;</a></h4>
 <ul>
-<li>Data range: 2011-12-01 ~ now</li>
-<li>Coverage: listed (TWSE), OTC (TPEx) and emerging market companies, distinguished by <code>stock_id</code> (use <code>TaiwanStockInfo</code> to look up market type)</li>
+<li>Data range: 1989-03-31 ~ now</li>
+<li>Coverage: listed (TWSE), OTC (TPEx), emerging market and public companies, distinguished by <code>stock_id</code> (use <code>TaiwanStockInfo</code> to look up market type)</li>
 <li>Data maintenance log: <a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockBalanceSheet">View past TaiwanStockBalanceSheet corrections and backfills</a></li>
 </ul>
 <details class="note">
@@ -3314,6 +3314,15 @@
 <li><strong>Point-in-time values</strong>: the balance sheet shows balances as of each quarter-end date, so there is no single-quarter vs. cumulative distinction.</li>
 <li><strong>Quarterly values</strong>: each quarter matches that quarter's own financial report on MOPS; restated comparative figures from the following year's report are not used.</li>
 <li><strong><code>type</code> values ending in <code>_per</code></strong> (e.g. <code>TotalAssets_per</code>): the item as a percentage of total assets, in %, not an amount. <code>TotalAssets_per</code> is 100.</li>
+</ul>
+</details>
+<details class="note">
+<summary>Items for 2011 and earlier (pre-IFRS financial statements)</summary>
+<ul>
+<li><strong>Statement type</strong>: quarters up to and including 2011 are individual (non-consolidated) statements; from 2012 onwards they are IFRS consolidated statements (the few companies that already adopted IFRS in 2011 follow the format of that quarter's report).</li>
+<li><strong>Items</strong>: quarters from 1989 to 2011 provide the main items of the pre-IFRS statements, 13 <code>type</code> values in total: <code>CashAndCashEquivalents</code>, <code>CurrentAssets</code>, <code>PropertyPlantAndEquipment</code>, <code>IntangibleAssets</code>, <code>TotalAssets</code>, <code>CurrentLiabilities</code>, <code>BondsPayable</code>, <code>Liabilities</code>, <code>CapitalStock</code>, <code>CapitalSurplus</code>, <code>RetainedEarnings</code>, <code>NoncontrollingInterests</code>, <code>Equity</code>; each company only lists the items disclosed in that quarter's report.</li>
+<li><strong><code>origin_name</code></strong>: the item name used in the pre-IFRS statements (e.g. 固定資產 / fixed assets, 股東權益總計 / total equity).</li>
+<li><strong>No <code>_per</code> items</strong>: percentage <code>type</code> values ending in <code>_per</code> are not provided for the pre-IFRS period.</li>
 </ul>
 </details>
 <div class="admonition example">
@@ -4689,6 +4698,7 @@
 <ul>
 <li>Data range: 2002-02-01 ~ now</li>
 <li>Coverage: listed (TWSE), OTC (TPEx) and emerging market companies, distinguished by <code>stock_id</code> (use <code>TaiwanStockInfo</code> to look up market type)</li>
+<li>Delisted companies: companies delisted since 2013 are included up to their delisting (e.g. 2311 and 2325 up to 2018-05)</li>
 <li>Data maintenance log: <a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockMonthRevenue">View past TaiwanStockMonthRevenue corrections and backfills</a></li>
 </ul>
 <details class="note">

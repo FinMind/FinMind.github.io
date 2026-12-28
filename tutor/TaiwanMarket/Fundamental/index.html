@@ -3303,8 +3303,8 @@
 <hr />
 <h4 id="taiwanstockbalancesheet">資產負債表 TaiwanStockBalanceSheet<a class="headerlink" href="#taiwanstockbalancesheet" title="Permanent link">&para;</a></h4>
 <ul>
-<li>資料區間：2011-12-01 ~ now</li>
-<li>資料涵蓋：上市、上櫃、興櫃公司，以 <code>stock_id</code> 區分（可搭配 <code>TaiwanStockInfo</code> 查詢市場別）</li>
+<li>資料區間：1989-03-31 ~ now</li>
+<li>資料涵蓋：上市、上櫃、興櫃、公開發行公司，以 <code>stock_id</code> 區分（可搭配 <code>TaiwanStockInfo</code> 查詢市場別）</li>
 <li>資料維護紀錄：<a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockBalanceSheet">查看 TaiwanStockBalanceSheet 歷次資料校正與補上</a></li>
 </ul>
 <details class="note">
@@ -3314,6 +3314,15 @@
 <li><strong>時點值</strong>：資產負債表為各季末當日的餘額，沒有單季／累計之分。</li>
 <li><strong>各季數值</strong>：與公開資訊觀測站該季財報相同，不採用隔年財報比較欄的重編數字。</li>
 <li><strong><code>_per</code> 結尾的 <code>type</code></strong>（例如 <code>TotalAssets_per</code>）：該科目占資產總額的百分比，單位為 %，不是金額；<code>TotalAssets_per</code> 即為 100。</li>
+</ul>
+</details>
+<details class="note">
+<summary>2011 年以前（舊制財報）的科目</summary>
+<ul>
+<li><strong>報表別</strong>：2011 年（含）以前各季為個別報表，2012 年起為 IFRS 合併報表（少數 2011 年已採用 IFRS 的公司，依其該季財報格式列示）。</li>
+<li><strong>科目</strong>：1989 ~ 2011 各季提供舊制財報的主要科目，共 13 個 <code>type</code>：<code>CashAndCashEquivalents</code>、<code>CurrentAssets</code>、<code>PropertyPlantAndEquipment</code>、<code>IntangibleAssets</code>、<code>TotalAssets</code>、<code>CurrentLiabilities</code>、<code>BondsPayable</code>、<code>Liabilities</code>、<code>CapitalStock</code>、<code>CapitalSurplus</code>、<code>RetainedEarnings</code>、<code>NoncontrollingInterests</code>、<code>Equity</code>；個別公司只列出該季財報有揭露的科目。</li>
+<li><strong><code>origin_name</code></strong>：為舊制財報的科目名稱（例如「固定資產」「股東權益總計」）。</li>
+<li><strong>沒有 <code>_per</code> 欄位</strong>：舊制財報期間不提供 <code>_per</code> 結尾的百分比 <code>type</code>。</li>
 </ul>
 </details>
 <div class="admonition example">
@@ -4689,6 +4698,7 @@
 <ul>
 <li>資料區間：2002-02-01 ~ now</li>
 <li>資料涵蓋：上市、上櫃、興櫃公司，以 <code>stock_id</code> 區分（可搭配 <code>TaiwanStockInfo</code> 查詢市場別）</li>
+<li>已下市公司：2013 年以後下市的公司收錄至下市為止（例：2311、2325 至 2018-05）</li>
 <li>資料維護紀錄：<a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockMonthRevenue">查看 TaiwanStockMonthRevenue 歷次資料校正與補上</a></li>
 </ul>
 <details class="note">

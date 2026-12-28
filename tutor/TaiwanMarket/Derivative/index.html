@@ -8510,6 +8510,16 @@
 <li>資料更新時間 <strong>星期一至五 每3小時</strong>，實際更新時間以 API 資料為主</li>
 <li>資料維護紀錄：<a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanFuturesFinalSettlementPrice">查看 TaiwanFuturesFinalSettlementPrice 歷次資料校正與補上</a></li>
 </ul>
+<details class="note">
+<summary>期貨類型 <code>futures_type</code> 與各類期貨的資料區間</summary>
+<ul>
+<li><code>index</code>：股價指數期貨（例：TX）</li>
+<li><code>stock</code>：股票期貨，2010-01 起（第一個到期月份為 2010-02）</li>
+<li><code>commodity</code>：商品期貨</li>
+<li><code>fx</code>：匯率期貨，RHF、RTF 2015-08-19 起；XEF、XJF 2016-12-21 起；XBF、XAF 2018-03-21 起</li>
+<li><code>interest_rate</code>：利率期貨，CPF（30 天期商業本票利率期貨）2003-01-16 ~ 2013-06-19、GBF（10 年期政府公債期貨）2004-03-10 ~ 2019-09-11</li>
+</ul>
+</details>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="61:3"><input checked="checked" id="__tabbed_61_1" name="__tabbed_61" type="radio" /><input id="__tabbed_61_2" name="__tabbed_61" type="radio" /><input id="__tabbed_61_3" name="__tabbed_61" type="radio" /><div class="tabbed-labels"><label for="__tabbed_61_1">Python-request</label><label for="__tabbed_61_2">R</label><label for="__tabbed_61_3">Package-Async</label></div>
@@ -8635,7 +8645,7 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-130-1" name="__codelineno-130-1" href="#__codelineno-130-1"></a>{
 <a id="__codelineno-130-2" name="__codelineno-130-2" href="#__codelineno-130-2"></a>    date: str, # 到期日
 <a id="__codelineno-130-3" name="__codelineno-130-3" href="#__codelineno-130-3"></a>    contract_month: str, # 契約月份
-<a id="__codelineno-130-4" name="__codelineno-130-4" href="#__codelineno-130-4"></a>    futures_type: str, # 期貨類型 (index/stock/commodity)
+<a id="__codelineno-130-4" name="__codelineno-130-4" href="#__codelineno-130-4"></a>    futures_type: str, # 期貨類型 (index/stock/commodity/fx/interest_rate)
 <a id="__codelineno-130-5" name="__codelineno-130-5" href="#__codelineno-130-5"></a>    futures_id: str, # 期貨代碼
 <a id="__codelineno-130-6" name="__codelineno-130-6" href="#__codelineno-130-6"></a>    futures_name: str, # 期貨名稱
 <a id="__codelineno-130-7" name="__codelineno-130-7" href="#__codelineno-130-7"></a>    settlement_price: float64, # 最後結算價
