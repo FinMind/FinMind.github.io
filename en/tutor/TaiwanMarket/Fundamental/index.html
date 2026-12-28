@@ -5346,6 +5346,16 @@
 <li>Data update time: <strong>Monday to Friday 23:30</strong>. The actual update time is based on the API data.</li>
 <li>Data maintenance log: <a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockDelisting">View past TaiwanStockDelisting corrections and backfills</a></li>
 </ul>
+<details class="note">
+<summary>Market, delisting reason, transfer date and date source</summary>
+<ul>
+<li><strong>One row per stock ID</strong>: if a stock ID was terminated more than once, <code>date</code> is the last day it left regular trading. For companies that moved to the TPEx managed-stock board after delisting from TWSE, <code>date</code> is the TWSE delisting date.</li>
+<li><code>market</code>: the market the stock was delisted from, <code>twse</code> (delisted from TWSE) or <code>tpex</code> (delisted from TPEx), same values as <code>type</code> in <code>TaiwanStockInfo</code>.</li>
+<li><code>reason</code>: the official TPEx delisting category (in Chinese), one of 7: 被合併或參與股份轉換而終止上櫃之公司 (merger or share swap), 參與轉換設立金控而終止上櫃之公司 (financial holding company formation), 轉上市而終止上櫃之公司 (transferred to TWSE), 取消第二類股時，轉列興櫃或公開發行公司 (moved to emerging / public company when Class II stocks were abolished), 因有拒絕往來或退票紀錄而終止上櫃之公司 (bank account rejection or bounced checks), 因其他原因終止上櫃者 (other reasons), 管理股票終止上櫃者 (managed stock terminated). The TWSE delisting list does not provide a reason, so <code>reason</code> is an empty string when <code>market</code> is <code>twse</code>.</li>
+<li><code>transfer_date</code>: the date the stock moved from TPEx to TWSE. For rows whose <code>reason</code> is 轉上市而終止上櫃之公司 it equals <code>date</code> (early transfers usually switched to a new stock ID, so the old ID stopped trading); for TWSE-delisted companies that had earlier moved from TPEx, it is that transfer date. Empty string otherwise.</li>
+<li><code>date_source</code>: <code>official</code> means the date comes from the official TWSE / TPEx delisting lists; <code>estimated</code> means the stock is not on the official lists (some ETFs and a few delisted companies) and the date is estimated as its last trading day.</li>
+</ul>
+</details>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="30:4"><input checked="checked" id="__tabbed_30_1" name="__tabbed_30" type="radio" /><input id="__tabbed_30_2" name="__tabbed_30" type="radio" /><input id="__tabbed_30_3" name="__tabbed_30" type="radio" /><input id="__tabbed_30_4" name="__tabbed_30" type="radio" /><div class="tabbed-labels"><label for="__tabbed_30_1">Package</label><label for="__tabbed_30_2">Python-request</label><label for="__tabbed_30_3">R</label><label for="__tabbed_30_4">Package-Async</label></div>
@@ -5426,39 +5436,63 @@
 <th style="text-align: right;"></th>
 <th style="text-align: left;">date</th>
 <th style="text-align: right;">stock_id</th>
-<th style="text-align: right;">stock_name</th>
+<th style="text-align: left;">stock_name</th>
+<th style="text-align: left;">market</th>
+<th style="text-align: left;">reason</th>
+<th style="text-align: left;">transfer_date</th>
+<th style="text-align: left;">date_source</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align: right;">0</td>
-<td style="text-align: left;">2005-10-04</td>
-<td style="text-align: right;">1204</td>
-<td style="text-align: right;">津津</td>
+<td style="text-align: left;">2026-03-27</td>
+<td style="text-align: right;">3454</td>
+<td style="text-align: left;">晶睿</td>
+<td style="text-align: left;">twse</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">2011-07-22</td>
+<td style="text-align: left;">official</td>
 </tr>
 <tr>
 <td style="text-align: right;">1</td>
-<td style="text-align: left;">2001-11-01</td>
-<td style="text-align: right;">1230</td>
-<td style="text-align: right;">聯成食品</td>
+<td style="text-align: left;">2006-06-26</td>
+<td style="text-align: right;">1408</td>
+<td style="text-align: left;">中興紡織</td>
+<td style="text-align: left;">twse</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">official</td>
 </tr>
 <tr>
 <td style="text-align: right;">2</td>
-<td style="text-align: left;">2005-10-04</td>
-<td style="text-align: right;">1306</td>
-<td style="text-align: right;">合發興業</td>
+<td style="text-align: left;">2002-08-26</td>
+<td style="text-align: right;">4901</td>
+<td style="text-align: left;">台灣大哥大</td>
+<td style="text-align: left;">tpex</td>
+<td style="text-align: left;">轉上市而終止上櫃之公司</td>
+<td style="text-align: left;">2002-08-26</td>
+<td style="text-align: left;">official</td>
 </tr>
 <tr>
 <td style="text-align: right;">3</td>
-<td style="text-align: left;">2006-06-26</td>
-<td style="text-align: right;">1408</td>
-<td style="text-align: right;">中興紡織</td>
+<td style="text-align: left;">2022-04-29</td>
+<td style="text-align: right;">8406</td>
+<td style="text-align: left;">金可-KY</td>
+<td style="text-align: left;">tpex</td>
+<td style="text-align: left;">被合併或參與股份轉換而終止上櫃之公司</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">official</td>
 </tr>
 <tr>
 <td style="text-align: right;">4</td>
-<td style="text-align: left;">2002-11-08</td>
-<td style="text-align: right;">1431</td>
-<td style="text-align: right;">新燕實業</td>
+<td style="text-align: left;">2014-09-18</td>
+<td style="text-align: right;">5326</td>
+<td style="text-align: left;">漢磊</td>
+<td style="text-align: left;">tpex</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">estimated</td>
 </tr>
 </tbody>
 </table>
@@ -5467,8 +5501,12 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-69-1" name="__codelineno-69-1" href="#__codelineno-69-1"></a>{
 <a id="__codelineno-69-2" name="__codelineno-69-2" href="#__codelineno-69-2"></a>    date: str, # date
 <a id="__codelineno-69-3" name="__codelineno-69-3" href="#__codelineno-69-3"></a>    stock_id: str, # stock code
-<a id="__codelineno-69-4" name="__codelineno-69-4" href="#__codelineno-69-4"></a>    stock_name: str # stock name
-<a id="__codelineno-69-5" name="__codelineno-69-5" href="#__codelineno-69-5"></a>}
+<a id="__codelineno-69-4" name="__codelineno-69-4" href="#__codelineno-69-4"></a>    stock_name: str, # stock name
+<a id="__codelineno-69-5" name="__codelineno-69-5" href="#__codelineno-69-5"></a>    market: str, # market
+<a id="__codelineno-69-6" name="__codelineno-69-6" href="#__codelineno-69-6"></a>    reason: str, # delisting reason
+<a id="__codelineno-69-7" name="__codelineno-69-7" href="#__codelineno-69-7"></a>    transfer_date: str, # market transfer date
+<a id="__codelineno-69-8" name="__codelineno-69-8" href="#__codelineno-69-8"></a>    date_source: str # delisting date source
+<a id="__codelineno-69-9" name="__codelineno-69-9" href="#__codelineno-69-9"></a>}
 </code></pre></div>
 </div>
 </div>
