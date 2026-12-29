@@ -1232,6 +1232,28 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#taiwanfuturesblocktradingdailyreport-backersponsor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        期貨鉅額交易買賣日報表 TaiwanFuturesBlockTradingDailyReport(只限 backer、sponsor 會員使用)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#taiwanoptionblocktradingdailyreport-backersponsor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        選擇權鉅額交易買賣日報表 TaiwanOptionBlockTradingDailyReport(只限 backer、sponsor 會員使用)
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3223,6 +3245,28 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#taiwanfuturesblocktradingdailyreport-backersponsor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        期貨鉅額交易買賣日報表 TaiwanFuturesBlockTradingDailyReport(只限 backer、sponsor 會員使用)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#taiwanoptionblocktradingdailyreport-backersponsor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        選擇權鉅額交易買賣日報表 TaiwanOptionBlockTradingDailyReport(只限 backer、sponsor 會員使用)
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3245,7 +3289,7 @@
 
   <h1>衍生性金融商品</h1>
 
-<p>在台股衍生性商品資料，我們擁有 19 種資料集，如下:</p>
+<p>在台股衍生性商品資料，我們擁有 21 種資料集，如下:</p>
 <ul>
 <li><a href="https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanfutoptdailyinfo">期貨、選擇權日成交資訊總覽 TaiwanFutOptDailyInfo</a></li>
 <li><a href="https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanfuturesdaily">期貨日成交資訊 TaiwanFuturesDaily</a></li>
@@ -3266,6 +3310,8 @@
 <li><a href="https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanfuturesfinalsettlementprice-backersponsor">期貨最後結算價 TaiwanFuturesFinalSettlementPrice</a></li>
 <li><a href="https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanoptionfinalsettlementprice-backersponsor">選擇權最後結算價 TaiwanOptionFinalSettlementPrice</a></li>
 <li><a href="https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanoptionvix-backersponsor">臺指選擇權波動率指數 TaiwanOptionVix</a></li>
+<li><a href="https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanfuturesblocktradingdailyreport-backersponsor">期貨鉅額交易買賣日報表 TaiwanFuturesBlockTradingDailyReport</a></li>
+<li><a href="https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanoptionblocktradingdailyreport-backersponsor">選擇權鉅額交易買賣日報表 TaiwanOptionBlockTradingDailyReport</a></li>
 </ul>
 <hr />
 <h4 id="taiwanfutoptdailyinfo">期貨、選擇權日成交資訊總覽 TaiwanFutOptDailyInfo<a class="headerlink" href="#taiwanfutoptdailyinfo" title="Permanent link">&para;</a></h4>
@@ -8895,6 +8941,414 @@
 <a id="__codelineno-137-4" name="__codelineno-137-4" href="#__codelineno-137-4"></a>    vix: float64 # 波動率指數
 <a id="__codelineno-137-5" name="__codelineno-137-5" href="#__codelineno-137-5"></a>}
 </code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<hr />
+<h4 id="taiwanfuturesblocktradingdailyreport-backersponsor">期貨鉅額交易買賣日報表 TaiwanFuturesBlockTradingDailyReport(只限 <a href="https://finmindtrade.com/analysis/#/Sponsor/sponsor">backer、sponsor</a> 會員使用)<a class="headerlink" href="#taiwanfuturesblocktradingdailyreport-backersponsor" title="Permanent link">&para;</a></h4>
+<ul>
+<li>提供期貨鉅額交易中，各期貨商在每個契約、每個價位的買進與賣出口數</li>
+<li>資料區間：2026-12-24 ~ now</li>
+<li>單次請求回傳一天資料：只需輸入 <code>start_date</code>，不需輸入 <code>end_date</code></li>
+<li><code>data_id</code> 為期貨代碼（例：<code>TX</code>），可省略；省略時回傳當日全部商品</li>
+</ul>
+<details class="note">
+<summary>資料解讀注意事項</summary>
+<ul>
+<li>每列是「一家期貨商在一個契約、一個價位」的合計，不是逐筆成交；同價位有多家買方或賣方時，無法得知誰和誰成交。</li>
+<li><code>dealer_code</code> 以 <code>999</code> 結尾、<code>dealer_name</code> 帶「自營」的是期貨商自營；其餘不能視為期貨商自己的部位。</li>
+<li>沒有鉅額交易的日子沒有資料。</li>
+</ul>
+</details>
+<div class="admonition example">
+<p class="admonition-title">Example</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="67:2"><input checked="checked" id="__tabbed_67_1" name="__tabbed_67" type="radio" /><input id="__tabbed_67_2" name="__tabbed_67" type="radio" /><div class="tabbed-labels"><label for="__tabbed_67_1">Python-request</label><label for="__tabbed_67_2">R</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-138-1" name="__codelineno-138-1" href="#__codelineno-138-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
+<a id="__codelineno-138-2" name="__codelineno-138-2" href="#__codelineno-138-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<a id="__codelineno-138-3" name="__codelineno-138-3" href="#__codelineno-138-3"></a><span class="n">url</span> <span class="o">=</span> <span class="s2">&quot;https://api.finmindtrade.com/api/v4/data&quot;</span>
+<a id="__codelineno-138-4" name="__codelineno-138-4" href="#__codelineno-138-4"></a><span class="n">token</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span> <span class="c1"># 參考登入，獲取金鑰</span>
+<a id="__codelineno-138-5" name="__codelineno-138-5" href="#__codelineno-138-5"></a><span class="n">headers</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;Authorization&quot;</span><span class="p">:</span> <span class="sa">f</span><span class="s2">&quot;Bearer </span><span class="si">{</span><span class="n">token</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">}</span>
+<a id="__codelineno-138-6" name="__codelineno-138-6" href="#__codelineno-138-6"></a><span class="n">parameter</span> <span class="o">=</span> <span class="p">{</span>
+<a id="__codelineno-138-7" name="__codelineno-138-7" href="#__codelineno-138-7"></a>    <span class="s2">&quot;dataset&quot;</span><span class="p">:</span> <span class="s2">&quot;TaiwanFuturesBlockTradingDailyReport&quot;</span><span class="p">,</span>
+<a id="__codelineno-138-8" name="__codelineno-138-8" href="#__codelineno-138-8"></a>    <span class="s2">&quot;data_id&quot;</span><span class="p">:</span> <span class="s2">&quot;TX&quot;</span><span class="p">,</span> <span class="c1"># 可省略，省略時回傳當日全部商品</span>
+<a id="__codelineno-138-9" name="__codelineno-138-9" href="#__codelineno-138-9"></a>    <span class="s2">&quot;start_date&quot;</span><span class="p">:</span> <span class="s2">&quot;2026-12-24&quot;</span><span class="p">,</span>
+<a id="__codelineno-138-10" name="__codelineno-138-10" href="#__codelineno-138-10"></a><span class="p">}</span>
+<a id="__codelineno-138-11" name="__codelineno-138-11" href="#__codelineno-138-11"></a><span class="n">data</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="n">parameter</span><span class="p">)</span>
+<a id="__codelineno-138-12" name="__codelineno-138-12" href="#__codelineno-138-12"></a><span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
+<a id="__codelineno-138-13" name="__codelineno-138-13" href="#__codelineno-138-13"></a><span class="n">data</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s1">&#39;data&#39;</span><span class="p">])</span>
+<a id="__codelineno-138-14" name="__codelineno-138-14" href="#__codelineno-138-14"></a><span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-139-1" name="__codelineno-139-1" href="#__codelineno-139-1"></a><span class="nf">library</span><span class="p">(</span><span class="n">httr</span><span class="p">)</span>
+<a id="__codelineno-139-2" name="__codelineno-139-2" href="#__codelineno-139-2"></a><span class="n">token</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="w"> </span><span class="c1"># 參考登入，獲取金鑰</span>
+<a id="__codelineno-139-3" name="__codelineno-139-3" href="#__codelineno-139-3"></a><span class="n">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&#39;https://api.finmindtrade.com/api/v4/data&#39;</span>
+<a id="__codelineno-139-4" name="__codelineno-139-4" href="#__codelineno-139-4"></a><span class="n">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">httr</span><span class="o">::</span><span class="nf">GET</span><span class="p">(</span>
+<a id="__codelineno-139-5" name="__codelineno-139-5" href="#__codelineno-139-5"></a><span class="w">    </span><span class="n">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">url</span><span class="p">,</span>
+<a id="__codelineno-139-6" name="__codelineno-139-6" href="#__codelineno-139-6"></a><span class="w">    </span><span class="n">query</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span>
+<a id="__codelineno-139-7" name="__codelineno-139-7" href="#__codelineno-139-7"></a><span class="w">        </span><span class="n">dataset</span><span class="o">=</span><span class="s">&quot;TaiwanFuturesBlockTradingDailyReport&quot;</span><span class="p">,</span>
+<a id="__codelineno-139-8" name="__codelineno-139-8" href="#__codelineno-139-8"></a><span class="w">        </span><span class="n">data_id</span><span class="o">=</span><span class="s">&quot;TX&quot;</span><span class="p">,</span><span class="w"> </span><span class="c1"># 可省略，省略時回傳當日全部商品</span>
+<a id="__codelineno-139-9" name="__codelineno-139-9" href="#__codelineno-139-9"></a><span class="w">        </span><span class="n">start_date</span><span class="o">=</span><span class="s">&quot;2026-12-24&quot;</span>
+<a id="__codelineno-139-10" name="__codelineno-139-10" href="#__codelineno-139-10"></a><span class="w">    </span><span class="p">),</span>
+<a id="__codelineno-139-11" name="__codelineno-139-11" href="#__codelineno-139-11"></a><span class="w">    </span><span class="nf">add_headers</span><span class="p">(</span><span class="n">Authorization</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">paste</span><span class="p">(</span><span class="s">&quot;Bearer&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">token</span><span class="p">))</span>
+<a id="__codelineno-139-12" name="__codelineno-139-12" href="#__codelineno-139-12"></a><span class="p">)</span>
+<a id="__codelineno-139-13" name="__codelineno-139-13" href="#__codelineno-139-13"></a><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">content</span><span class="p">(</span><span class="n">response</span><span class="p">)</span>
+<a id="__codelineno-139-14" name="__codelineno-139-14" href="#__codelineno-139-14"></a><span class="n">df</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">do.call</span><span class="p">(</span><span class="s">&#39;rbind&#39;</span><span class="p">,</span><span class="w"> </span><span class="nf">lapply</span><span class="p">(</span><span class="n">data</span><span class="o">$</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">as.data.frame</span><span class="p">))</span>
+<a id="__codelineno-139-15" name="__codelineno-139-15" href="#__codelineno-139-15"></a><span class="nf">head</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="admonition output">
+<p class="admonition-title">Output</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="68:3"><input checked="checked" id="__tabbed_68_1" name="__tabbed_68" type="radio" /><input id="__tabbed_68_2" name="__tabbed_68" type="radio" /><input id="__tabbed_68_3" name="__tabbed_68" type="radio" /><div class="tabbed-labels"><label for="__tabbed_68_1">DataFrame</label><label for="__tabbed_68_2">Schema</label><label for="__tabbed_68_3">欄位說明</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"></th>
+<th style="text-align: left;">date</th>
+<th style="text-align: left;">futures_id</th>
+<th style="text-align: left;">contract_date</th>
+<th style="text-align: right;">price</th>
+<th style="text-align: left;">dealer_code</th>
+<th style="text-align: left;">dealer_name</th>
+<th style="text-align: right;">buy</th>
+<th style="text-align: right;">sell</th>
+<th style="text-align: left;">trading_session</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">2026-12-24</td>
+<td style="text-align: left;">TX</td>
+<td style="text-align: left;">202701</td>
+<td style="text-align: right;">38200</td>
+<td style="text-align: left;">F002000</td>
+<td style="text-align: left;">永豐期貨</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">position</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">2026-12-24</td>
+<td style="text-align: left;">TX</td>
+<td style="text-align: left;">202701</td>
+<td style="text-align: right;">38200</td>
+<td style="text-align: left;">F034999</td>
+<td style="text-align: left;">澳帝華期貨自營</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">position</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-140-1" name="__codelineno-140-1" href="#__codelineno-140-1"></a>{
+<a id="__codelineno-140-2" name="__codelineno-140-2" href="#__codelineno-140-2"></a>    date: str, # 交易日期
+<a id="__codelineno-140-3" name="__codelineno-140-3" href="#__codelineno-140-3"></a>    futures_id: str, # 期貨代碼，如 TX
+<a id="__codelineno-140-4" name="__codelineno-140-4" href="#__codelineno-140-4"></a>    contract_date: str, # 契約月份，如 202701
+<a id="__codelineno-140-5" name="__codelineno-140-5" href="#__codelineno-140-5"></a>    price: float64, # 成交價
+<a id="__codelineno-140-6" name="__codelineno-140-6" href="#__codelineno-140-6"></a>    dealer_code: str, # 期貨商代號，7 碼，如 F002000
+<a id="__codelineno-140-7" name="__codelineno-140-7" href="#__codelineno-140-7"></a>    dealer_name: str, # 期貨商名稱
+<a id="__codelineno-140-8" name="__codelineno-140-8" href="#__codelineno-140-8"></a>    buy: int64, # 買進口數
+<a id="__codelineno-140-9" name="__codelineno-140-9" href="#__codelineno-140-9"></a>    sell: int64, # 賣出口數
+<a id="__codelineno-140-10" name="__codelineno-140-10" href="#__codelineno-140-10"></a>    trading_session: str # 交易時段，position 一般時段、after_market 盤後時段
+<a id="__codelineno-140-11" name="__codelineno-140-11" href="#__codelineno-140-11"></a>}
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">欄位</th>
+<th style="text-align: left;">型別</th>
+<th style="text-align: left;">說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>date</code></td>
+<td style="text-align: left;">str</td>
+<td style="text-align: left;">交易日期</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>futures_id</code></td>
+<td style="text-align: left;">str</td>
+<td style="text-align: left;">期貨代碼，如 TX</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>contract_date</code></td>
+<td style="text-align: left;">str</td>
+<td style="text-align: left;">契約月份，如 202701</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>price</code></td>
+<td style="text-align: left;">float64</td>
+<td style="text-align: left;">成交價</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>dealer_code</code></td>
+<td style="text-align: left;">str</td>
+<td style="text-align: left;">期貨商代號，7 碼，如 F002000</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>dealer_name</code></td>
+<td style="text-align: left;">str</td>
+<td style="text-align: left;">期貨商名稱</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>buy</code></td>
+<td style="text-align: left;">int64</td>
+<td style="text-align: left;">買進口數</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sell</code></td>
+<td style="text-align: left;">int64</td>
+<td style="text-align: left;">賣出口數</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>trading_session</code></td>
+<td style="text-align: left;">str</td>
+<td style="text-align: left;">交易時段，<code>position</code> 一般時段、<code>after_market</code> 盤後時段</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<hr />
+<h4 id="taiwanoptionblocktradingdailyreport-backersponsor">選擇權鉅額交易買賣日報表 TaiwanOptionBlockTradingDailyReport(只限 <a href="https://finmindtrade.com/analysis/#/Sponsor/sponsor">backer、sponsor</a> 會員使用)<a class="headerlink" href="#taiwanoptionblocktradingdailyreport-backersponsor" title="Permanent link">&para;</a></h4>
+<ul>
+<li>提供選擇權鉅額交易中，各期貨商在每個契約、每個價位的買進與賣出口數</li>
+<li>資料區間：2026-12-24 ~ now</li>
+<li>單次請求回傳一天資料：只需輸入 <code>start_date</code>，不需輸入 <code>end_date</code></li>
+<li><code>data_id</code> 為選擇權代碼（例：<code>TXO</code>），可省略；省略時回傳當日全部商品</li>
+</ul>
+<details class="note">
+<summary>資料解讀注意事項</summary>
+<ul>
+<li>每列是「一家期貨商在一個契約、一個價位」的合計，不是逐筆成交；同價位有多家買方或賣方時，無法得知誰和誰成交。</li>
+<li><code>dealer_code</code> 以 <code>999</code> 結尾、<code>dealer_name</code> 帶「自營」的是期貨商自營；其餘不能視為期貨商自己的部位。</li>
+<li>沒有鉅額交易的日子沒有資料。</li>
+</ul>
+</details>
+<div class="admonition example">
+<p class="admonition-title">Example</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="69:2"><input checked="checked" id="__tabbed_69_1" name="__tabbed_69" type="radio" /><input id="__tabbed_69_2" name="__tabbed_69" type="radio" /><div class="tabbed-labels"><label for="__tabbed_69_1">Python-request</label><label for="__tabbed_69_2">R</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-141-1" name="__codelineno-141-1" href="#__codelineno-141-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
+<a id="__codelineno-141-2" name="__codelineno-141-2" href="#__codelineno-141-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<a id="__codelineno-141-3" name="__codelineno-141-3" href="#__codelineno-141-3"></a><span class="n">url</span> <span class="o">=</span> <span class="s2">&quot;https://api.finmindtrade.com/api/v4/data&quot;</span>
+<a id="__codelineno-141-4" name="__codelineno-141-4" href="#__codelineno-141-4"></a><span class="n">token</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span> <span class="c1"># 參考登入，獲取金鑰</span>
+<a id="__codelineno-141-5" name="__codelineno-141-5" href="#__codelineno-141-5"></a><span class="n">headers</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;Authorization&quot;</span><span class="p">:</span> <span class="sa">f</span><span class="s2">&quot;Bearer </span><span class="si">{</span><span class="n">token</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">}</span>
+<a id="__codelineno-141-6" name="__codelineno-141-6" href="#__codelineno-141-6"></a><span class="n">parameter</span> <span class="o">=</span> <span class="p">{</span>
+<a id="__codelineno-141-7" name="__codelineno-141-7" href="#__codelineno-141-7"></a>    <span class="s2">&quot;dataset&quot;</span><span class="p">:</span> <span class="s2">&quot;TaiwanOptionBlockTradingDailyReport&quot;</span><span class="p">,</span>
+<a id="__codelineno-141-8" name="__codelineno-141-8" href="#__codelineno-141-8"></a>    <span class="s2">&quot;data_id&quot;</span><span class="p">:</span> <span class="s2">&quot;TXO&quot;</span><span class="p">,</span> <span class="c1"># 可省略，省略時回傳當日全部商品</span>
+<a id="__codelineno-141-9" name="__codelineno-141-9" href="#__codelineno-141-9"></a>    <span class="s2">&quot;start_date&quot;</span><span class="p">:</span> <span class="s2">&quot;2026-12-24&quot;</span><span class="p">,</span>
+<a id="__codelineno-141-10" name="__codelineno-141-10" href="#__codelineno-141-10"></a><span class="p">}</span>
+<a id="__codelineno-141-11" name="__codelineno-141-11" href="#__codelineno-141-11"></a><span class="n">data</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="n">parameter</span><span class="p">)</span>
+<a id="__codelineno-141-12" name="__codelineno-141-12" href="#__codelineno-141-12"></a><span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
+<a id="__codelineno-141-13" name="__codelineno-141-13" href="#__codelineno-141-13"></a><span class="n">data</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s1">&#39;data&#39;</span><span class="p">])</span>
+<a id="__codelineno-141-14" name="__codelineno-141-14" href="#__codelineno-141-14"></a><span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-142-1" name="__codelineno-142-1" href="#__codelineno-142-1"></a><span class="nf">library</span><span class="p">(</span><span class="n">httr</span><span class="p">)</span>
+<a id="__codelineno-142-2" name="__codelineno-142-2" href="#__codelineno-142-2"></a><span class="n">token</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="w"> </span><span class="c1"># 參考登入，獲取金鑰</span>
+<a id="__codelineno-142-3" name="__codelineno-142-3" href="#__codelineno-142-3"></a><span class="n">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&#39;https://api.finmindtrade.com/api/v4/data&#39;</span>
+<a id="__codelineno-142-4" name="__codelineno-142-4" href="#__codelineno-142-4"></a><span class="n">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">httr</span><span class="o">::</span><span class="nf">GET</span><span class="p">(</span>
+<a id="__codelineno-142-5" name="__codelineno-142-5" href="#__codelineno-142-5"></a><span class="w">    </span><span class="n">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">url</span><span class="p">,</span>
+<a id="__codelineno-142-6" name="__codelineno-142-6" href="#__codelineno-142-6"></a><span class="w">    </span><span class="n">query</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span>
+<a id="__codelineno-142-7" name="__codelineno-142-7" href="#__codelineno-142-7"></a><span class="w">        </span><span class="n">dataset</span><span class="o">=</span><span class="s">&quot;TaiwanOptionBlockTradingDailyReport&quot;</span><span class="p">,</span>
+<a id="__codelineno-142-8" name="__codelineno-142-8" href="#__codelineno-142-8"></a><span class="w">        </span><span class="n">data_id</span><span class="o">=</span><span class="s">&quot;TXO&quot;</span><span class="p">,</span><span class="w"> </span><span class="c1"># 可省略，省略時回傳當日全部商品</span>
+<a id="__codelineno-142-9" name="__codelineno-142-9" href="#__codelineno-142-9"></a><span class="w">        </span><span class="n">start_date</span><span class="o">=</span><span class="s">&quot;2026-12-24&quot;</span>
+<a id="__codelineno-142-10" name="__codelineno-142-10" href="#__codelineno-142-10"></a><span class="w">    </span><span class="p">),</span>
+<a id="__codelineno-142-11" name="__codelineno-142-11" href="#__codelineno-142-11"></a><span class="w">    </span><span class="nf">add_headers</span><span class="p">(</span><span class="n">Authorization</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">paste</span><span class="p">(</span><span class="s">&quot;Bearer&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">token</span><span class="p">))</span>
+<a id="__codelineno-142-12" name="__codelineno-142-12" href="#__codelineno-142-12"></a><span class="p">)</span>
+<a id="__codelineno-142-13" name="__codelineno-142-13" href="#__codelineno-142-13"></a><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">content</span><span class="p">(</span><span class="n">response</span><span class="p">)</span>
+<a id="__codelineno-142-14" name="__codelineno-142-14" href="#__codelineno-142-14"></a><span class="n">df</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">do.call</span><span class="p">(</span><span class="s">&#39;rbind&#39;</span><span class="p">,</span><span class="w"> </span><span class="nf">lapply</span><span class="p">(</span><span class="n">data</span><span class="o">$</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">as.data.frame</span><span class="p">))</span>
+<a id="__codelineno-142-15" name="__codelineno-142-15" href="#__codelineno-142-15"></a><span class="nf">head</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="admonition output">
+<p class="admonition-title">Output</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="70:3"><input checked="checked" id="__tabbed_70_1" name="__tabbed_70" type="radio" /><input id="__tabbed_70_2" name="__tabbed_70" type="radio" /><input id="__tabbed_70_3" name="__tabbed_70" type="radio" /><div class="tabbed-labels"><label for="__tabbed_70_1">DataFrame</label><label for="__tabbed_70_2">Schema</label><label for="__tabbed_70_3">欄位說明</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"></th>
+<th style="text-align: left;">date</th>
+<th style="text-align: left;">option_id</th>
+<th style="text-align: left;">contract_date</th>
+<th style="text-align: right;">strike_price</th>
+<th style="text-align: left;">call_put</th>
+<th style="text-align: right;">price</th>
+<th style="text-align: left;">dealer_code</th>
+<th style="text-align: left;">dealer_name</th>
+<th style="text-align: right;">buy</th>
+<th style="text-align: right;">sell</th>
+<th style="text-align: left;">trading_session</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">2026-12-24</td>
+<td style="text-align: left;">TXO</td>
+<td style="text-align: left;">202701</td>
+<td style="text-align: right;">39300</td>
+<td style="text-align: left;">call</td>
+<td style="text-align: right;">965</td>
+<td style="text-align: left;">F002000</td>
+<td style="text-align: left;">永豐期貨</td>
+<td style="text-align: right;">433</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">position</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">2026-12-24</td>
+<td style="text-align: left;">TXO</td>
+<td style="text-align: left;">202701</td>
+<td style="text-align: right;">39500</td>
+<td style="text-align: left;">call</td>
+<td style="text-align: right;">885</td>
+<td style="text-align: left;">F002000</td>
+<td style="text-align: left;">永豐期貨</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">436</td>
+<td style="text-align: left;">position</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">2026-12-24</td>
+<td style="text-align: left;">TXO</td>
+<td style="text-align: left;">202701</td>
+<td style="text-align: right;">39300</td>
+<td style="text-align: left;">call</td>
+<td style="text-align: right;">965</td>
+<td style="text-align: left;">F034999</td>
+<td style="text-align: left;">澳帝華期貨自營</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">433</td>
+<td style="text-align: left;">position</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">2026-12-24</td>
+<td style="text-align: left;">TXO</td>
+<td style="text-align: left;">202701</td>
+<td style="text-align: right;">39500</td>
+<td style="text-align: left;">call</td>
+<td style="text-align: right;">885</td>
+<td style="text-align: left;">F034999</td>
+<td style="text-align: left;">澳帝華期貨自營</td>
+<td style="text-align: right;">436</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">position</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-143-1" name="__codelineno-143-1" href="#__codelineno-143-1"></a>{
+<a id="__codelineno-143-2" name="__codelineno-143-2" href="#__codelineno-143-2"></a>    date: str, # 交易日期
+<a id="__codelineno-143-3" name="__codelineno-143-3" href="#__codelineno-143-3"></a>    option_id: str, # 選擇權代碼，如 TXO
+<a id="__codelineno-143-4" name="__codelineno-143-4" href="#__codelineno-143-4"></a>    contract_date: str, # 契約月份，如 202701
+<a id="__codelineno-143-5" name="__codelineno-143-5" href="#__codelineno-143-5"></a>    strike_price: float64, # 履約價
+<a id="__codelineno-143-6" name="__codelineno-143-6" href="#__codelineno-143-6"></a>    call_put: str, # 買賣權，call 買權、put 賣權
+<a id="__codelineno-143-7" name="__codelineno-143-7" href="#__codelineno-143-7"></a>    price: float64, # 成交價
+<a id="__codelineno-143-8" name="__codelineno-143-8" href="#__codelineno-143-8"></a>    dealer_code: str, # 期貨商代號，7 碼，如 F002000
+<a id="__codelineno-143-9" name="__codelineno-143-9" href="#__codelineno-143-9"></a>    dealer_name: str, # 期貨商名稱
+<a id="__codelineno-143-10" name="__codelineno-143-10" href="#__codelineno-143-10"></a>    buy: int64, # 買進口數
+<a id="__codelineno-143-11" name="__codelineno-143-11" href="#__codelineno-143-11"></a>    sell: int64, # 賣出口數
+<a id="__codelineno-143-12" name="__codelineno-143-12" href="#__codelineno-143-12"></a>    trading_session: str # 交易時段，position 一般時段、after_market 盤後時段
+<a id="__codelineno-143-13" name="__codelineno-143-13" href="#__codelineno-143-13"></a>}
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">欄位</th>
+<th style="text-align: left;">型別</th>
+<th style="text-align: left;">說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>date</code></td>
+<td style="text-align: left;">str</td>
+<td style="text-align: left;">交易日期</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>option_id</code></td>
+<td style="text-align: left;">str</td>
+<td style="text-align: left;">選擇權代碼，如 TXO</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>contract_date</code></td>
+<td style="text-align: left;">str</td>
+<td style="text-align: left;">契約月份，如 202701</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>strike_price</code></td>
+<td style="text-align: left;">float64</td>
+<td style="text-align: left;">履約價</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>call_put</code></td>
+<td style="text-align: left;">str</td>
+<td style="text-align: left;">買賣權，<code>call</code> 買權、<code>put</code> 賣權</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>price</code></td>
+<td style="text-align: left;">float64</td>
+<td style="text-align: left;">成交價</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>dealer_code</code></td>
+<td style="text-align: left;">str</td>
+<td style="text-align: left;">期貨商代號，7 碼，如 F002000</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>dealer_name</code></td>
+<td style="text-align: left;">str</td>
+<td style="text-align: left;">期貨商名稱</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>buy</code></td>
+<td style="text-align: left;">int64</td>
+<td style="text-align: left;">買進口數</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sell</code></td>
+<td style="text-align: left;">int64</td>
+<td style="text-align: left;">賣出口數</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>trading_session</code></td>
+<td style="text-align: left;">str</td>
+<td style="text-align: left;">交易時段，<code>position</code> 一般時段、<code>after_market</code> 盤後時段</td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
 </div>
