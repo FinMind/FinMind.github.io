@@ -3441,6 +3441,14 @@
 <li>Data update time: <strong>Monday to Friday 16:30</strong>. The actual update time is based on the API data.</li>
 <li>Data maintenance log: <a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanFuturesDaily">View past TaiwanFuturesDaily corrections and backfills</a></li>
 </ul>
+<details class="note">
+<summary>About the last best bid / ask prices <code>best_bid</code> and <code>best_ask</code></summary>
+<ul>
+<li><code>best_bid</code> and <code>best_ask</code> are the last best bid and best ask prices displayed at the close of the trading session (<code>trading_session</code>). For futures they are available from 1999-04-23; TAIFEX did not provide them on or before 1999-04-22, so the value is <code>0</code>.</li>
+<li><code>0</code> means there was no quote at the close of that session; one side may have a quote while the other does not. Exclude rows where either side is <code>0</code> before calculating the bid-ask spread or mid price.</li>
+<li>For spread contracts (<code>contract_date</code> with two months, e.g. <code>202004/202005</code>), the quote is the price difference between the two months, so negative values are normal. The difference can also be exactly 0, so for spread contracts <code>0</code> can mean either no quote or a quote of 0.</li>
+</ul>
+</details>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="3:4"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><input id="__tabbed_3_3" name="__tabbed_3" type="radio" /><input id="__tabbed_3_4" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Package</label><label for="__tabbed_3_2">Python-request</label><label for="__tabbed_3_3">R</label><label for="__tabbed_3_4">Package-Async</label></div>
@@ -3540,6 +3548,8 @@
 <th style="text-align: right;">settlement_price</th>
 <th style="text-align: right;">open_interest</th>
 <th style="text-align: left;">trading_session</th>
+<th style="text-align: right;">best_bid</th>
+<th style="text-align: right;">best_ask</th>
 </tr>
 </thead>
 <tbody>
@@ -3558,6 +3568,8 @@
 <td style="text-align: right;">9555</td>
 <td style="text-align: right;">83725</td>
 <td style="text-align: left;">position</td>
+<td style="text-align: right;">9551</td>
+<td style="text-align: right;">9552</td>
 </tr>
 <tr>
 <td style="text-align: right;">1</td>
@@ -3574,6 +3586,8 @@
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: left;">after_market</td>
+<td style="text-align: right;">9573</td>
+<td style="text-align: right;">9576</td>
 </tr>
 <tr>
 <td style="text-align: right;">2</td>
@@ -3590,6 +3604,8 @@
 <td style="text-align: right;">9486</td>
 <td style="text-align: right;">6435</td>
 <td style="text-align: left;">position</td>
+<td style="text-align: right;">9483</td>
+<td style="text-align: right;">9485</td>
 </tr>
 <tr>
 <td style="text-align: right;">3</td>
@@ -3606,6 +3622,8 @@
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: left;">after_market</td>
+<td style="text-align: right;">9506</td>
+<td style="text-align: right;">9511</td>
 </tr>
 <tr>
 <td style="text-align: right;">4</td>
@@ -3622,6 +3640,8 @@
 <td style="text-align: right;">9419</td>
 <td style="text-align: right;">5547</td>
 <td style="text-align: left;">position</td>
+<td style="text-align: right;">9411</td>
+<td style="text-align: right;">9414</td>
 </tr>
 </tbody>
 </table>
@@ -3640,8 +3660,10 @@
 <a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>    volume: float64, # trading volume
 <a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>    settlement_price: float32, # settlement price
 <a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a>    open_interest: float64, # open interest
-<a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a>    trading_session: str # trading session
-<a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a>}
+<a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a>    trading_session: str, # trading session
+<a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a>    best_bid: float64, # last best bid price
+<a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a>    best_ask: float64 # last best ask price
+<a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a>}
 </code></pre></div>
 </div>
 </div>
@@ -3723,6 +3745,8 @@
 <th style="text-align: right;">settlement_price</th>
 <th style="text-align: right;">open_interest</th>
 <th style="text-align: left;">trading_session</th>
+<th style="text-align: right;">best_bid</th>
+<th style="text-align: right;">best_ask</th>
 </tr>
 </thead>
 <tbody>
@@ -3741,6 +3765,8 @@
 <td style="text-align: right;">681</td>
 <td style="text-align: right;">381</td>
 <td style="text-align: left;">position</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
 </tr>
 <tr>
 <td style="text-align: right;">1</td>
@@ -3757,6 +3783,8 @@
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: left;">after_market</td>
+<td style="text-align: right;">681</td>
+<td style="text-align: right;">695</td>
 </tr>
 <tr>
 <td style="text-align: right;">2</td>
@@ -3773,6 +3801,8 @@
 <td style="text-align: right;">774</td>
 <td style="text-align: right;">435</td>
 <td style="text-align: left;">position</td>
+<td style="text-align: right;">772</td>
+<td style="text-align: right;">774.5</td>
 </tr>
 <tr>
 <td style="text-align: right;">3</td>
@@ -3789,6 +3819,8 @@
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: left;">after_market</td>
+<td style="text-align: right;">786.5</td>
+<td style="text-align: right;">815</td>
 </tr>
 <tr>
 <td style="text-align: right;">4</td>
@@ -3805,6 +3837,8 @@
 <td style="text-align: right;">874.5</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: left;">position</td>
+<td style="text-align: right;">868</td>
+<td style="text-align: right;">874</td>
 </tr>
 </tbody>
 </table>
@@ -3823,8 +3857,10 @@
 <a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a>    volume: float64, # trading volume
 <a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a>    settlement_price: float32, # settlement price
 <a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a>    open_interest: float64, # open interest
-<a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a>    trading_session: str # trading session
-<a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a>}
+<a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a>    trading_session: str, # trading session
+<a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a>    best_bid: float64, # last best bid price
+<a id="__codelineno-12-16" name="__codelineno-12-16" href="#__codelineno-12-16"></a>    best_ask: float64 # last best ask price
+<a id="__codelineno-12-17" name="__codelineno-12-17" href="#__codelineno-12-17"></a>}
 </code></pre></div>
 </div>
 </div>
@@ -4337,6 +4373,13 @@
 <li>Data update time: <strong>Monday to Friday 16:30</strong>. The actual update time is based on the API data.</li>
 <li>Data maintenance log: <a href="https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanOptionDaily">View past TaiwanOptionDaily corrections and backfills</a></li>
 </ul>
+<details class="note">
+<summary>About the last best bid / ask prices <code>best_bid</code> and <code>best_ask</code></summary>
+<ul>
+<li><code>best_bid</code> and <code>best_ask</code> are the last best bid and best ask prices displayed at the close of the trading session (<code>trading_session</code>). They cover the same data range as the other columns.</li>
+<li><code>0</code> means there was no quote at the close of that session; one side may have a quote while the other does not. Exclude rows where either side is <code>0</code> before calculating the bid-ask spread or mid price.</li>
+</ul>
+</details>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="13:4"><input checked="checked" id="__tabbed_13_1" name="__tabbed_13" type="radio" /><input id="__tabbed_13_2" name="__tabbed_13" type="radio" /><input id="__tabbed_13_3" name="__tabbed_13" type="radio" /><input id="__tabbed_13_4" name="__tabbed_13" type="radio" /><div class="tabbed-labels"><label for="__tabbed_13_1">Package</label><label for="__tabbed_13_2">Python-request</label><label for="__tabbed_13_3">R</label><label for="__tabbed_13_4">Package-Async</label></div>
@@ -4435,11 +4478,49 @@
 <th style="text-align: right;">settlement_price</th>
 <th style="text-align: right;">open_interest</th>
 <th style="text-align: left;">trading_session</th>
+<th style="text-align: right;">best_bid</th>
+<th style="text-align: right;">best_ask</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align: right;">0</td>
+<td style="text-align: left;">2020-04-01</td>
+<td style="text-align: left;">TXO</td>
+<td style="text-align: right;">202004W1</td>
+<td style="text-align: right;">8300</td>
+<td style="text-align: left;">call</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">position</td>
+<td style="text-align: right;">1250</td>
+<td style="text-align: right;">1450</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">2020-04-01</td>
+<td style="text-align: left;">TXO</td>
+<td style="text-align: right;">202004W1</td>
+<td style="text-align: right;">8300</td>
+<td style="text-align: left;">call</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">after_market</td>
+<td style="text-align: right;">411</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
 <td style="text-align: left;">2020-04-01</td>
 <td style="text-align: left;">TXO</td>
 <td style="text-align: right;">202004W1</td>
@@ -4453,9 +4534,11 @@
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">6253</td>
 <td style="text-align: left;">position</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.1</td>
 </tr>
 <tr>
-<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
 <td style="text-align: left;">2020-04-01</td>
 <td style="text-align: left;">TXO</td>
 <td style="text-align: right;">202004W1</td>
@@ -4469,54 +4552,26 @@
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: left;">after_market</td>
-</tr>
-<tr>
-<td style="text-align: right;">2</td>
-<td style="text-align: left;">2020-04-01</td>
-<td style="text-align: left;">TXO</td>
-<td style="text-align: right;">202004W1</td>
-<td style="text-align: right;">8400</td>
-<td style="text-align: left;">put</td>
 <td style="text-align: right;">0.1</td>
-<td style="text-align: right;">0.1</td>
-<td style="text-align: right;">0.1</td>
-<td style="text-align: right;">0.1</td>
-<td style="text-align: right;">152</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">1710</td>
-<td style="text-align: left;">position</td>
-</tr>
-<tr>
-<td style="text-align: right;">3</td>
-<td style="text-align: left;">2020-04-01</td>
-<td style="text-align: left;">TXO</td>
-<td style="text-align: right;">202004W1</td>
-<td style="text-align: right;">8400</td>
-<td style="text-align: left;">put</td>
-<td style="text-align: right;">0.3</td>
-<td style="text-align: right;">0.3</td>
-<td style="text-align: right;">0.1</td>
-<td style="text-align: right;">0.1</td>
-<td style="text-align: right;">96</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: left;">after_market</td>
+<td style="text-align: right;">0.2</td>
 </tr>
 <tr>
 <td style="text-align: right;">4</td>
 <td style="text-align: left;">2020-04-01</td>
 <td style="text-align: left;">TXO</td>
 <td style="text-align: right;">202004W1</td>
-<td style="text-align: right;">8500</td>
-<td style="text-align: left;">put</td>
-<td style="text-align: right;">0.1</td>
-<td style="text-align: right;">0.1</td>
-<td style="text-align: right;">0.1</td>
-<td style="text-align: right;">0.1</td>
-<td style="text-align: right;">94</td>
+<td style="text-align: right;">8400</td>
+<td style="text-align: left;">call</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">3464</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
 <td style="text-align: left;">position</td>
+<td style="text-align: right;">1150</td>
+<td style="text-align: right;">1350</td>
 </tr>
 </tbody>
 </table>
@@ -4535,8 +4590,10 @@
 <a id="__codelineno-29-11" name="__codelineno-29-11" href="#__codelineno-29-11"></a>    volume: float64, # trading volume
 <a id="__codelineno-29-12" name="__codelineno-29-12" href="#__codelineno-29-12"></a>    settlement_price: float32, # settlement price
 <a id="__codelineno-29-13" name="__codelineno-29-13" href="#__codelineno-29-13"></a>    open_interest: float64, # open interest
-<a id="__codelineno-29-14" name="__codelineno-29-14" href="#__codelineno-29-14"></a>    trading_session: str # trading session
-<a id="__codelineno-29-15" name="__codelineno-29-15" href="#__codelineno-29-15"></a>}
+<a id="__codelineno-29-14" name="__codelineno-29-14" href="#__codelineno-29-14"></a>    trading_session: str, # trading session
+<a id="__codelineno-29-15" name="__codelineno-29-15" href="#__codelineno-29-15"></a>    best_bid: float64, # last best bid price
+<a id="__codelineno-29-16" name="__codelineno-29-16" href="#__codelineno-29-16"></a>    best_ask: float64 # last best ask price
+<a id="__codelineno-29-17" name="__codelineno-29-17" href="#__codelineno-29-17"></a>}
 </code></pre></div>
 </div>
 </div>
@@ -4617,27 +4674,13 @@
 <th style="text-align: right;">settlement_price</th>
 <th style="text-align: right;">open_interest</th>
 <th style="text-align: left;">trading_session</th>
+<th style="text-align: right;">best_bid</th>
+<th style="text-align: right;">best_ask</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align: right;">0</td>
-<td style="text-align: left;">2020-04-01</td>
-<td style="text-align: left;">CAO</td>
-<td style="text-align: right;">202004</td>
-<td style="text-align: right;">55</td>
-<td style="text-align: left;">put</td>
-<td style="text-align: right;">2.22</td>
-<td style="text-align: right;">2.22</td>
-<td style="text-align: right;">2.22</td>
-<td style="text-align: right;">2.22</td>
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">2.48</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: left;">position</td>
-</tr>
-<tr>
-<td style="text-align: right;">1</td>
 <td style="text-align: left;">2020-04-01</td>
 <td style="text-align: left;">CAO</td>
 <td style="text-align: right;">202004</td>
@@ -4651,9 +4694,11 @@
 <td style="text-align: right;">13.7</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: left;">position</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
 </tr>
 <tr>
-<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
 <td style="text-align: left;">2020-04-01</td>
 <td style="text-align: left;">CAO</td>
 <td style="text-align: right;">202004</td>
@@ -4667,9 +4712,11 @@
 <td style="text-align: right;">0.01</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: left;">position</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
 </tr>
 <tr>
-<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
 <td style="text-align: left;">2020-04-01</td>
 <td style="text-align: left;">CAO</td>
 <td style="text-align: right;">202004</td>
@@ -4683,9 +4730,11 @@
 <td style="text-align: right;">12.7</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: left;">position</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
 </tr>
 <tr>
-<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
 <td style="text-align: left;">2020-04-01</td>
 <td style="text-align: left;">CAO</td>
 <td style="text-align: right;">202004</td>
@@ -4699,6 +4748,26 @@
 <td style="text-align: right;">0.01</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: left;">position</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">2020-04-01</td>
+<td style="text-align: left;">CAO</td>
+<td style="text-align: right;">202004</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: left;">call</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">11.7</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">position</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
 </tr>
 </tbody>
 </table>
@@ -4717,8 +4786,10 @@
 <a id="__codelineno-33-11" name="__codelineno-33-11" href="#__codelineno-33-11"></a>    volume: float64, # trading volume
 <a id="__codelineno-33-12" name="__codelineno-33-12" href="#__codelineno-33-12"></a>    settlement_price: float32, # settlement price
 <a id="__codelineno-33-13" name="__codelineno-33-13" href="#__codelineno-33-13"></a>    open_interest: float64, # open interest
-<a id="__codelineno-33-14" name="__codelineno-33-14" href="#__codelineno-33-14"></a>    trading_session: str # trading session
-<a id="__codelineno-33-15" name="__codelineno-33-15" href="#__codelineno-33-15"></a>}
+<a id="__codelineno-33-14" name="__codelineno-33-14" href="#__codelineno-33-14"></a>    trading_session: str, # trading session
+<a id="__codelineno-33-15" name="__codelineno-33-15" href="#__codelineno-33-15"></a>    best_bid: float64, # last best bid price
+<a id="__codelineno-33-16" name="__codelineno-33-16" href="#__codelineno-33-16"></a>    best_ask: float64 # last best ask price
+<a id="__codelineno-33-17" name="__codelineno-33-17" href="#__codelineno-33-17"></a>}
 </code></pre></div>
 </div>
 </div>
